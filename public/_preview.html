@@ -9,34 +9,39 @@
   figure { margin: 0; }
   figcaption { font-size: 13px; color: #555; margin-bottom: 6px; }
   iframe { border: 0; border-radius: 18px; background: #fff; box-shadow: 0 6px 24px rgba(0,0,0,.12); }
+  .hidden-seed { position: absolute; width: 1px; height: 1px; left: -9999px; top: 0; border: 0; }
 </style>
 </head>
 <body>
 <div class="wall" id="wall"></div>
 <script>
-  // Dev-only helper for screenshots: seeds demo state, then shows real screens at phone/desktop sizes.
+  // Dev-only helper for screenshots: optionally loads a demo profile, then shows real screens side by side.
+  // ?entry=pride|family|campus|work|direct  ?seed=0 keeps the current shared DB  ?pages=/a,/b  ?w=390&h=844
   const params = new URLSearchParams(location.search)
   const entry = params.get('entry') || 'pride'
-  const state = {
-    profile: { name: 'Riya', pronouns: 'she/they', entry, childName: 'Aarav', childAge: 9, consentGiven: true,
-      languages: ['English', 'Hindi'], concerns: entry === 'family' ? ['child-behaviour', 'anxiety', 'academics'] : ['identity', 'family', 'anxiety'],
-      wantsAffirming: entry === 'pride', discreet: false, onboarded: true },
-    bookings: [
-      { id: 'b1', therapistId: 't3', day: 'Today', time: '8:30 PM', mode: 'video', price: 1600, paidWith: 'upi', status: 'upcoming' },
-      { id: 'b0', therapistId: 't2', day: 'Last Tue', time: '7:00 PM', mode: 'video', price: 1200, paidWith: 'upi', status: 'completed' },
-    ],
-    moods: [{ date: 'Mon', value: 2 }, { date: 'Tue', value: 3 }, { date: 'Wed', value: 2 }, { date: 'Thu', value: 3 }, { date: 'Fri', value: 4 }, { date: 'Sat', value: 3 }],
-    credits: 6,
-  }
-  if (params.get('seed') !== '0') localStorage.setItem('kindred.customer.v1', JSON.stringify(state))
   const pages = (params.get('pages') || '/app,/app/matches,/app/therapist/t3,/app/book/t3').split(',')
   const w = +(params.get('w') || 390), h = +(params.get('h') || 844)
   const wall = document.getElementById('wall')
-  pages.forEach((p) => {
-    const f = document.createElement('figure')
-    f.innerHTML = `<figcaption>${p}</figcaption><iframe src="${p}" width="${w}" height="${h}"></iframe>`
-    wall.appendChild(f)
-  })
+
+  function render() {
+    pages.forEach((p) => {
+      const f = document.createElement('figure')
+      f.innerHTML = `<figcaption>${p}</figcaption><iframe src="${p}" width="${w}" height="${h}"></iframe>`
+      wall.appendChild(f)
+    })
+  }
+
+  if (params.get('seed') === '0') {
+    render()
+  } else {
+    // The customer app's /app/demo route writes a believable onboarded profile into the shared DB.
+    const seedFrame = document.createElement('iframe')
+    seedFrame.className = 'hidden-seed'
+    seedFrame.setAttribute('aria-hidden', 'true')
+    seedFrame.src = `/app/demo?entry=${encodeURIComponent(entry)}`
+    document.body.appendChild(seedFrame)
+    setTimeout(() => { seedFrame.remove(); render() }, 1500)
+  }
 </script>
 </body>
 </html>

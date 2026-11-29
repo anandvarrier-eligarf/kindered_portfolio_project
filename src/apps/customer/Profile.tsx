@@ -47,7 +47,7 @@ export function Profile() {
         <span className="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-sage-100 font-serif text-2xl text-sage-700">{(me.name || '?').slice(0, 1)}</span>
         <div className="min-w-0 flex-1">
           <p className="truncate font-semibold text-ink-900">{me.name || 'Guest'} {me.pronouns && <span className="font-normal text-ink-500">({me.pronouns})</span>}</p>
-          <p className="truncate text-sm text-ink-500">{ENTRY_LABEL[me.entry]}{me.city ? ` \u00B7 ${me.city}` : ''}</p>
+          <p className="text-sm text-ink-500">{ENTRY_LABEL[me.entry]}{me.city ? ` \u00B7 ${me.city}` : ''}</p>
         </div>
         <Link to="/app/profile/edit"><Button size="sm" variant="secondary">Edit</Button></Link>
       </Card>

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Link, useNavigate, useParams } from 'react-router-dom'
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { AnimatePresence, motion } from 'motion/react'
 import { ArrowLeft, ChartLine, ClipboardCheck, Info, LifeBuoy, X } from 'lucide-react'
 import { CartesianGrid, Line, LineChart, ReferenceArea, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
@@ -148,7 +148,9 @@ export function CheckInFlow() {
   const inst = INSTRUMENTS[kind]
   const nav = useNavigate()
   const { db, openCrisis } = useStore()
-  const [i, setI] = useState(-1)
+  const [search] = useSearchParams()
+  // ?skipIntro=1 starts at question 1 (used when the user has already seen the intro, e.g. from a reminder).
+  const [i, setI] = useState(search.get('skipIntro') === '1' ? 0 : -1)
   const [answers, setAnswers] = useState<(number | null)[]>(() => inst.items.map(() => null))
   const [dir, setDir] = useState(1)
   const hasTherapist = upcomingBookings(db).length > 0 || pastBookings(db).length > 0

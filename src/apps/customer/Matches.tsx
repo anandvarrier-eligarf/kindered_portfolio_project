@@ -1,5 +1,5 @@
 import clsx from 'clsx'
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { AnimatePresence, motion } from 'motion/react'
 import { Check, Clock, Gift, Info, Languages, Phone, NotebookPen, SlidersHorizontal, Sparkles, Star, X } from 'lucide-react'
@@ -153,7 +153,7 @@ export function FitLabel({ fit }: { fit: FitMatch['fit'] }) {
   )
 }
 
-function MatchCard({ m, featured }: { m: FitMatch; featured?: boolean }) {
+export function MatchCard({ m, featured, note }: { m: FitMatch; featured?: boolean; note?: ReactNode }) {
   const { db } = useStore()
   const nav = useNavigate()
   const t = m.therapist
@@ -173,6 +173,7 @@ function MatchCard({ m, featured }: { m: FitMatch; featured?: boolean }) {
         <FitLabel fit={m.fit} />
         {t.badges.slice(0, 1).map((b) => <TherapistBadge key={b} kind={b} />)}
       </div>
+      {note}
 
       <div className="mt-3 rounded-xl bg-sage-50 p-3">
         <p className="mb-1.5 text-xs font-semibold text-sage-700">Why we suggested {first}</p>
@@ -194,7 +195,7 @@ function MatchCard({ m, featured }: { m: FitMatch; featured?: boolean }) {
         {!m.accepting && <p className="mt-1 text-xs font-semibold text-clay-700">Waitlist only for new clients</p>}
         <div className="mt-4 grid grid-cols-2 gap-2">
           <Button size="sm" variant="secondary" className="h-10" disabled={!!intro || !m.next} onClick={() => nav(`/app/book/${t.id}?kind=intro`)}>
-            <Phone size={14} /> {intro ? 'Intro booked' : 'Free intro'}
+            <Phone size={14} /> {intro ? (intro.status === 'completed' ? 'Intro done' : 'Intro booked') : 'Free intro'}
           </Button>
           <Button size="sm" className="h-10" disabled={!m.next} onClick={() => nav(`/app/book/${t.id}`)}>Book</Button>
         </div>

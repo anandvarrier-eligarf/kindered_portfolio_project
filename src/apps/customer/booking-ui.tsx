@@ -14,7 +14,7 @@ import { Avatar, Button, Card, Chip, cn, rupees } from '../../components/ui'
 import { getTherapist } from '../../data/therapists'
 import type { Therapist } from '../../data/types'
 import {
-  MODE_LABEL, downloadIcs, firstName, fmtDuration, isLate, joinState, myHomework, noteFor, useNow,
+  downloadIcs, firstName, fmtDuration, isLate, joinState, myHomework, noteFor, useNow,
 } from './model'
 import { EmptyState, Menu, Pill, Stars } from './parts'
 import { useStore } from './store'
@@ -122,10 +122,10 @@ export function JoinControl({ b, onDark, block }: { b: Booking; onDark?: boolean
     return (
       <span
         title="You can join 10 minutes before your session starts"
-        className={cn('inline-flex h-10 items-center justify-center gap-1.5 rounded-full px-4 text-sm font-semibold', block && 'flex-1',
+        className={cn('inline-flex h-10 min-w-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-4 text-sm font-semibold', block && 'flex-1',
           onDark ? 'bg-white/15 text-white' : 'bg-sand-100 text-ink-700')}
       >
-        <Timer size={15} /> Join opens in {fmtDuration(js.minutesToOpen)}
+        <Timer size={15} className="shrink-0" /> <span className="truncate">{block ? 'Opens' : 'Join opens'} in {fmtDuration(js.minutesToOpen)}</span>
       </span>
     )
   }
@@ -339,8 +339,8 @@ export function SessionCard({ b }: { b: Booking }) {
         <Avatar name={t.name} hue={t.hue} size={48} />
         <div className="min-w-0 flex-1">
           <p className="truncate font-semibold text-ink-900">{t.name}</p>
-          <p className="flex flex-wrap items-center gap-x-1.5 text-sm text-ink-500">
-            <Icon size={14} /> {fmtDayTime(b.start)} &middot; {b.durationMin} min{b.kind === 'intro' && ' intro'}
+          <p className="text-sm text-ink-500">
+            <Icon size={14} className="mr-1.5 inline -translate-y-px" aria-hidden />{fmtDayTime(b.start)} &middot; {b.durationMin} min{b.kind === 'intro' && ' intro'}
           </p>
           {b.rescheduledFrom && upcoming && <p className="mt-0.5 text-xs text-ink-500">Moved from {fmtDayTime(b.rescheduledFrom)}</p>}
         </div>

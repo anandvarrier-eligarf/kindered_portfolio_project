@@ -416,6 +416,10 @@ function answersFor(score: number, n: number, protectLast: boolean) {
 }
 
 /** Replaces the signed-in user's records with a believable, onboarded profile for an entry point. */
+function isSameDayLocal(a: Date, b: Date) {
+  return a.toDateString() === b.toDateString()
+}
+
 export function setupDemo(entry: EntryPoint) {
   const p = DEMO_PROFILES[entry]
   const t = THERAPISTS.find((x) => x.id === p.therapist)!
@@ -464,6 +468,8 @@ export function setupDemo(entry: EntryPoint) {
     let start = new Date(nowD.getTime() + 120 * 60000)
     start.setSeconds(0, 0)
     start.setMinutes(start.getMinutes() < 30 ? 30 : 60)
+    // Keep demo sessions at believable hours (8 AM–10 PM); otherwise use tomorrow evening.
+    if (start.getHours() < 8 || start.getHours() >= 22 || !isSameDayLocal(start, nowD)) start = atTime(addDays(today, 1), '18:30')
     const taken = new Set(d.bookings.filter((b) => b.therapistId === t.id && b.status === 'confirmed').map((b) => new Date(b.start).getTime()))
     while (taken.has(start.getTime())) start = new Date(start.getTime() + 30 * 60000)
     const upcoming: Booking = {
