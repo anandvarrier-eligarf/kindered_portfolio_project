@@ -17,8 +17,9 @@
   --color-sand-300: #d6c8b2;
   --color-ink-900: #1f2a2e;
   --color-ink-700: #3c484d;
-  --color-ink-500: #677277;
-  --color-ink-300: #a3abae;
+  /* ink-500 passes WCAG AA (≈5.4:1 on canvas). ink-300 is for icons/dividers only, never body text. */
+  --color-ink-500: #5e696e;
+  --color-ink-300: #9aa3a6;
 
   /* Primary: sage */
   --color-sage-50: #eef4f0;

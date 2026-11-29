@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { Suspense, lazy, useEffect, useRef } from 'react'
 import { Navigate, Outlet, Route, Routes } from 'react-router-dom'
 import { Hub } from './apps/hub/Hub'
 import { Book } from './apps/customer/Book'
@@ -13,6 +13,11 @@ import { SessionRoom } from './apps/customer/SessionRoom'
 import { Sessions } from './apps/customer/Sessions'
 import { TherapistProfile } from './apps/customer/TherapistProfile'
 import { CustomerStore, useStore } from './apps/customer/store'
+
+// Each product is code-split so the customer app stays light on phones.
+const TherapistApp = lazy(() => import('./apps/therapist/TherapistApp'))
+const AdminApp = lazy(() => import('./apps/admin/AdminApp'))
+const SiteApp = lazy(() => import('./apps/site/SiteApp'))
 
 /** Pressing Esc twice quickly leaves the customer app (safety feature). */
 function useDoubleEscExit() {
@@ -66,6 +71,9 @@ export default function App() {
           </Route>
         </Route>
       </Route>
+      <Route path="/therapist/*" element={<Suspense fallback={null}><TherapistApp /></Suspense>} />
+      <Route path="/admin/*" element={<Suspense fallback={null}><AdminApp /></Suspense>} />
+      <Route path="/site/*" element={<Suspense fallback={null}><SiteApp /></Suspense>} />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   )
