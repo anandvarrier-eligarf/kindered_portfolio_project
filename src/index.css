@@ -1,0 +1,109 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   Kindred Design System — tokens
+   One token set drives all four apps. Entry points swap only --accent.
+   ------------------------------------------------------------------ */
+@theme {
+  --font-sans: "Figtree", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Fraunces", ui-serif, Georgia, serif;
+
+  /* Neutrals: warm, low saturation */
+  --color-canvas: #fbf8f3;
+  --color-surface: #ffffff;
+  --color-sand-50: #f8f4ed;
+  --color-sand-100: #f2ece2;
+  --color-sand-200: #e7dece;
+  --color-sand-300: #d6c8b2;
+  --color-ink-900: #1f2a2e;
+  --color-ink-700: #3c484d;
+  --color-ink-500: #677277;
+  --color-ink-300: #a3abae;
+
+  /* Primary: sage */
+  --color-sage-50: #eef4f0;
+  --color-sage-100: #d7e7dd;
+  --color-sage-200: #b3d1be;
+  --color-sage-500: #3f7a5c;
+  --color-sage-600: #33664c;
+  --color-sage-700: #284f3b;
+  --color-sage-900: #16301f;
+
+  /* Secondary: clay */
+  --color-clay-50: #fbf0ea;
+  --color-clay-100: #f6dfd3;
+  --color-clay-500: #c4643f;
+  --color-clay-700: #8f4428;
+
+  /* Entry-point accents */
+  --color-family: #c98a2b;
+  --color-family-soft: #f8ecd6;
+  --color-campus: #4f6fc2;
+  --color-campus-soft: #e3e9f8;
+  --color-pride: #8a5cc4;
+  --color-pride-soft: #eee5f8;
+  --color-work: #3f7a5c;
+  --color-work-soft: #d7e7dd;
+
+  /* Feedback */
+  --color-danger: #b4443a;
+  --color-danger-soft: #f8e1de;
+  --color-warning: #b7791f;
+  --color-success: #2f7d55;
+
+  --radius-xl: 1rem;
+  --radius-2xl: 1.25rem;
+  --radius-3xl: 1.75rem;
+
+  --shadow-soft: 0 1px 2px rgb(31 42 46 / 0.04), 0 4px 16px rgb(31 42 46 / 0.06);
+  --shadow-lift: 0 2px 4px rgb(31 42 46 / 0.05), 0 12px 32px rgb(31 42 46 / 0.10);
+
+  /* Motion: calm, breathing-paced */
+  --ease-calm: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background: var(--color-canvas);
+  color: var(--color-ink-900);
+  font-family: var(--font-sans);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-sage-500);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@layer components {
+  .input {
+    @apply h-12 w-full rounded-xl bg-surface px-4 text-ink-900 outline-none ring-1 ring-sand-300 transition placeholder:text-ink-300 focus:ring-2 focus:ring-sage-500;
+  }
+}
+
+.scrollbar-none::-webkit-scrollbar { display: none; }
+.scrollbar-none { scrollbar-width: none; }
+
+@keyframes breathe {
+  0%, 100% { transform: scale(0.86); opacity: 0.75; }
+  50% { transform: scale(1); opacity: 1; }
+}
+.animate-breathe { animation: breathe 8s var(--ease-calm) infinite; }
+
+@keyframes pulse-ring {
+  0% { transform: scale(0.9); opacity: 0.6; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+.animate-pulse-ring { animation: pulse-ring 2.4s ease-out infinite; }
