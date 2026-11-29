@@ -1,12 +1,14 @@
 import { useEffect, useState } from 'react'
-import { useNavigate, useOutletContext } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
 import { AnimatePresence, motion } from 'motion/react'
 import { ArrowRight, Info, Pencil, Sparkles } from 'lucide-react'
 import { Button, Chip } from '../../components/ui'
 import { CONCERNS } from '../../data/concerns'
 import type { Concern } from '../../data/types'
 import { analyseIntake, type IntakeResult } from '../../lib/intake'
+import { raiseCrisis } from '../../backend/actions'
 import { Progress } from './Layout'
+import { patchMe } from './model'
 import { useStore } from './store'
 
 const EXAMPLES: Record<string, string> = {
@@ -19,9 +21,8 @@ const EXAMPLES: Record<string, string> = {
 
 export function Intake() {
   const nav = useNavigate()
-  const { openCrisis } = useOutletContext<{ openCrisis: () => void }>()
-  const { profile, updateProfile } = useStore()
-  const [text, setText] = useState('')
+  const { me: profile, openCrisis, db } = useStore()
+  const [text, setText] = useState(profile.intakeText ?? '')
   const [phase, setPhase] = useState<'write' | 'thinking' | 'review'>('write')
   const [result, setResult] = useState<IntakeResult | null>(null)
   const [selected, setSelected] = useState<Concern[]>(profile.concerns)
@@ -32,7 +33,10 @@ export function Intake() {
     setResult(r)
     setSelected(r.concerns)
     setPhase('thinking')
-    if (r.crisis) openCrisis()
+    if (r.crisis) {
+      raiseCrisis({ clientId: db.meId, source: 'intake', excerpt: text.slice(0, 140) })
+      openCrisis()
+    }
     setTimeout(() => setPhase('review'), 1400)
   }
 
@@ -52,8 +56,8 @@ export function Intake() {
   const toggle = (c: Concern) => setSelected((s) => (s.includes(c) ? s.filter((x) => x !== c) : [...s, c]))
 
   const finish = () => {
-    updateProfile({
-      concerns: selected,
+    patchMe({
+      concerns: selected, intakeText: text.trim() || undefined,
       languages: Array.from(new Set([...profile.languages, ...(result?.languages ?? [])])),
       wantsAffirming: profile.wantsAffirming || !!result?.wantsAffirming,
       onboarded: true,
@@ -76,7 +80,7 @@ export function Intake() {
           <motion.div key="write" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="mt-6">
             <div className="rounded-2xl bg-surface p-1 ring-1 ring-sand-300 focus-within:ring-2 focus-within:ring-sage-500">
               <textarea
-                value={text} onChange={(e) => setText(e.target.value)} rows={5}
+                value={text} onChange={(e) => setText(e.target.value.slice(0, 500))} rows={5} aria-label="Describe what's on your mind"
                 placeholder={EXAMPLES[profile.entry]}
                 className="w-full resize-none rounded-xl bg-transparent p-4 text-[16px] leading-relaxed text-ink-900 outline-none placeholder:text-ink-300"
               />
@@ -84,7 +88,7 @@ export function Intake() {
                 <button onClick={() => setText(EXAMPLES[profile.entry])} className="text-xs font-semibold text-sage-600 hover:underline">
                   Use an example
                 </button>
-                <span className="text-xs text-ink-300">{text.length}/500</span>
+                <span className="text-xs text-ink-500">{text.length}/500</span>
               </div>
             </div>
             <div className="mt-4 flex gap-2 rounded-xl bg-sand-100 p-3 text-xs text-ink-500">
@@ -133,7 +137,7 @@ export function Intake() {
                 </div>
               </div>
             )}
-            <p className="mb-3 text-sm font-semibold text-ink-700">Topics {selected.length > 0 && <span className="text-ink-300">({selected.length} selected)</span>}</p>
+            <p className="mb-3 text-sm font-semibold text-ink-700">Topics {selected.length > 0 && <span className="font-normal text-ink-500">({selected.length} selected)</span>}</p>
             <div className="flex flex-wrap gap-2">
               {(Object.keys(CONCERNS) as Concern[])
                 .filter((c) => profile.entry === 'family' || !['parenting', 'child-behaviour'].includes(c))

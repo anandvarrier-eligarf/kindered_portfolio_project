@@ -1,98 +1,77 @@
-import { createContext, useContext, useEffect, useState, type ReactNode } from 'react'
-import type { Concern, EntryPoint, Language, SessionMode } from '../../data/types'
+import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
+import { ON_DUTY } from '../../backend/actions'
+import { useDb, update } from '../../backend/db'
+import type { DB } from '../../backend/types'
+import { BRAND } from '../../brand'
+import { ToastProvider } from '../../components/Toast'
+import { CrisisSheet } from './CrisisSheet'
+import { getMe, type Me } from './model'
 
-export interface Booking {
-  id: string
-  therapistId: string
-  day: string
-  time: string
-  mode: SessionMode
-  price: number
-  paidWith: 'card' | 'upi' | 'credits'
-  status: 'upcoming' | 'completed'
+/**
+ * The customer app has no local data store any more: everything lives in the shared backend.
+ * This provider only holds UI-level state that several screens need: the crisis sheet,
+ * bookings that are waiting out their 5-second "Undo" window, and the discreet-mode title.
+ */
+interface Ctx {
+  openCrisis: () => void
+  pendingCancels: string[]
+  setPendingCancel: (id: string, on: boolean) => void
 }
-
-export interface Profile {
-  name: string
-  pronouns: string
-  entry: EntryPoint
-  childName?: string
-  childAge?: number
-  consentGiven: boolean
-  languages: Language[]
-  concerns: Concern[]
-  wantsAffirming: boolean
-  discreet: boolean
-  onboarded: boolean
-}
-
-export interface Mood { date: string; value: number }
-
-interface State {
-  profile: Profile
-  bookings: Booking[]
-  moods: Mood[]
-  credits: number
-}
-
-const initial: State = {
-  profile: {
-    name: '', pronouns: '', entry: 'direct', consentGiven: false, languages: ['English'],
-    concerns: [], wantsAffirming: false, discreet: false, onboarded: false,
-  },
-  bookings: [
-    { id: 'b0', therapistId: 't2', day: 'Last Tue', time: '7:00 PM', mode: 'video', price: 1200, paidWith: 'upi', status: 'completed' },
-  ],
-  moods: [
-    { date: 'Mon', value: 2 }, { date: 'Tue', value: 3 }, { date: 'Wed', value: 2 },
-    { date: 'Thu', value: 3 }, { date: 'Fri', value: 4 }, { date: 'Sat', value: 3 },
-  ],
-  credits: 6,
-}
-
-const KEY = 'kindred.customer.v1'
-
-interface Ctx extends State {
-  updateProfile: (p: Partial<Profile>) => void
-  addBooking: (b: Booking) => void
-  logMood: (v: number) => void
-  reset: () => void
-}
-
 const StoreCtx = createContext<Ctx | null>(null)
 
+const CALLBACK_PICKUP_MS = 12000
+
 export function CustomerStore({ children }: { children: ReactNode }) {
-  const [state, setState] = useState<State>(() => {
-    try {
-      const raw = localStorage.getItem(KEY)
-      return raw ? { ...initial, ...JSON.parse(raw) } : initial
-    } catch {
-      return initial
-    }
-  })
+  const db = useDb()
+  const me = getMe(db)
+  const [crisis, setCrisis] = useState(false)
+  const [pendingCancels, setPending] = useState<string[]>([])
 
+  // Discreet mode: neutral tab title on shared devices.
   useEffect(() => {
-    localStorage.setItem(KEY, JSON.stringify(state))
-  }, [state])
+    const prev = document.title
+    document.title = me?.discreet ? 'Daily Notes' : `${BRAND.name} \u00B7 ${BRAND.tagline}`
+    return () => { document.title = prev }
+  }, [me?.discreet])
 
-  const value: Ctx = {
-    ...state,
-    updateProfile: (p) => setState((s) => ({ ...s, profile: { ...s.profile, ...p } })),
-    addBooking: (b) =>
-      setState((s) => ({
-        ...s,
-        bookings: [b, ...s.bookings],
-        credits: b.paidWith === 'credits' ? s.credits - 1 : s.credits,
-      })),
-    logMood: (v) => setState((s) => ({ ...s, moods: [...s.moods.slice(-6), { date: 'Today', value: v }] })),
-    reset: () => setState(initial),
-  }
+  // Simulated on-duty desk: if nobody in the admin portal has picked up a callback request
+  // after a few seconds, the on-duty counsellor accepts it (status -> in-progress).
+  const openCallback = db.crises.find((c) => c.clientId === db.meId && c.source === 'callback' && c.status === 'open')
+  useEffect(() => {
+    if (!openCallback) return
+    const wait = Math.max(0, CALLBACK_PICKUP_MS - (Date.now() - new Date(openCallback.at).getTime()))
+    const t = setTimeout(() => {
+      update((d) => {
+        const c = d.crises.find((x) => x.id === openCallback.id)
+        if (!c || c.status !== 'open') return
+        c.status = 'in-progress'
+        c.assignee = ON_DUTY
+        c.log.push({ at: new Date().toISOString(), by: ON_DUTY, text: 'Picked up callback request. Calling client now.' })
+      })
+    }, wait)
+    return () => clearTimeout(t)
+  }, [openCallback])
 
-  return <StoreCtx.Provider value={value}>{children}</StoreCtx.Provider>
+  const openCrisis = useCallback(() => setCrisis(true), [])
+  const setPendingCancel = useCallback((id: string, on: boolean) => {
+    setPending((l) => (on ? [...l.filter((x) => x !== id), id] : l.filter((x) => x !== id)))
+  }, [])
+  const value = useMemo(() => ({ openCrisis, pendingCancels, setPendingCancel }), [openCrisis, pendingCancels, setPendingCancel])
+
+  return (
+    <ToastProvider offsetClass="bottom-[76px] lg:bottom-6">
+      <StoreCtx.Provider value={value}>
+        {children}
+        <CrisisSheet open={crisis} onClose={() => setCrisis(false)} />
+      </StoreCtx.Provider>
+    </ToastProvider>
+  )
 }
 
-export function useStore() {
+/** Live DB, the signed-in client, and shared UI actions. */
+export function useStore(): Ctx & { db: DB; me: Me } {
   const c = useContext(StoreCtx)
+  const db = useDb()
   if (!c) throw new Error('useStore must be used inside CustomerStore')
-  return c
+  return { ...c, db, me: getMe(db) }
 }
