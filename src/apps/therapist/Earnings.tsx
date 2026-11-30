@@ -82,13 +82,13 @@ export function Earnings() {
           <div className="h-64">
             <ResponsiveContainer width="100%" height="100%">
               <ComposedChart data={data.weeks} margin={{ top: 8, right: 0, bottom: 0, left: -12 }}>
-                <CartesianGrid stroke="#e7dece" strokeDasharray="3 4" vertical={false} />
-                <XAxis dataKey="week" tick={{ fontSize: 11, fill: '#5e696e' }} tickLine={false} axisLine={{ stroke: '#d6c8b2' }} interval="preserveStartEnd" />
-                <YAxis yAxisId="s" allowDecimals={false} tick={{ fontSize: 11, fill: '#5e696e' }} tickLine={false} axisLine={false} width={36} />
-                <YAxis yAxisId="r" orientation="right" tick={{ fontSize: 11, fill: '#5e696e' }} tickLine={false} axisLine={false} width={52} tickFormatter={(v) => { const k = Number(v) / 1000; return `₹${Number.isInteger(k) ? k : k.toFixed(1)}k` }} />
-                <Tooltip contentStyle={{ borderRadius: 10, border: '1px solid #e7dece', fontSize: 12 }} formatter={(v, name) => (name === 'net' ? [rupees(Number(v)), 'Net'] : [String(v), 'Sessions'])} />
-                <Bar yAxisId="s" dataKey="sessions" fill="#b3d1be" radius={[4, 4, 0, 0]} isAnimationActive={false} />
-                <Line yAxisId="r" dataKey="net" stroke="#c4643f" strokeWidth={2.5} dot={{ r: 3, fill: '#c4643f', strokeWidth: 0 }} isAnimationActive={false} />
+                <CartesianGrid stroke="var(--color-sand-200)" strokeDasharray="3 4" vertical={false} />
+                <XAxis dataKey="week" tick={{ fontSize: 11, fill: 'var(--color-ink-500)' }} tickLine={false} axisLine={{ stroke: 'var(--color-sand-300)' }} interval="preserveStartEnd" />
+                <YAxis yAxisId="s" allowDecimals={false} tick={{ fontSize: 11, fill: 'var(--color-ink-500)' }} tickLine={false} axisLine={false} width={36} />
+                <YAxis yAxisId="r" orientation="right" tick={{ fontSize: 11, fill: 'var(--color-ink-500)' }} tickLine={false} axisLine={false} width={52} tickFormatter={(v) => { const k = Number(v) / 1000; return `₹${Number.isInteger(k) ? k : k.toFixed(1)}k` }} />
+                <Tooltip contentStyle={{ borderRadius: 10, background: 'var(--color-surface)', border: '1px solid var(--color-sand-200)', fontSize: 12 }} formatter={(v, name) => (name === 'net' ? [rupees(Number(v)), 'Net'] : [String(v), 'Sessions'])} />
+                <Bar yAxisId="s" dataKey="sessions" fill="var(--color-sage-200)" radius={[4, 4, 0, 0]} isAnimationActive={false} />
+                <Line yAxisId="r" dataKey="net" stroke="var(--color-clay-500)" strokeWidth={2.5} dot={{ r: 3, fill: 'var(--color-clay-500)', strokeWidth: 0 }} isAnimationActive={false} />
               </ComposedChart>
             </ResponsiveContainer>
           </div>

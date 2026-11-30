@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <!-- Favicon variant: the same k, emboldened and enlarged, no baseline rule. -->
+  <rect width="1024" height="1024" rx="224" fill="#F6F1E7"/>
+  <g transform="translate(512 520) scale(1.32) translate(-594 -519)">
+    <g transform="translate(0 784) skewX(-12) translate(0 -784)" fill="#2E2C7A" stroke="#2E2C7A" stroke-width="34" stroke-linejoin="round">
+      <path d="M452 232 L452 784 L372 784 L372 320 C372 298 356 290 318 288 L318 270 C368 262 414 250 452 232 Z"/>
+      <path d="M452 662 C520 606 574 554 622 500" fill="none" stroke-width="64" stroke-linecap="round"/>
+      <circle cx="630" cy="494" r="34"/>
+      <path d="M468 626 L530 588 L626 738 C640 760 662 770 694 756 L700 768 C668 798 612 806 584 776 C578 770 574 762 570 754 Z"/>
+    </g>
+    <circle cx="790" cy="752" r="62" fill="#D2462A"/>
+  </g>
+</svg>

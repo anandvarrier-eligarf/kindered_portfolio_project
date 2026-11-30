@@ -20,6 +20,8 @@ import { SessionRoom } from './apps/customer/SessionRoom'
 import { Sessions } from './apps/customer/Sessions'
 import { SwitchTherapist } from './apps/customer/Switch'
 import { TherapistProfile } from './apps/customer/TherapistProfile'
+import { ThemeProvider } from './theme/ThemeProvider'
+import './theme/themes.css'
 
 // Each product is code-split so the customer app stays light on phones.
 const TherapistApp = lazy(() => import('./apps/therapist/TherapistApp'))
@@ -28,6 +30,7 @@ const SiteApp = lazy(() => import('./apps/site/SiteApp'))
 
 export default function App() {
   return (
+    <ThemeProvider>
     <Routes>
       <Route path="/" element={<Hub />} />
       <Route path="/app" element={<CustomerRoot />}>
@@ -68,5 +71,6 @@ export default function App() {
       <Route path="/site/*" element={<Suspense fallback={null}><SiteApp /></Suspense>} />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
+    </ThemeProvider>
   )
 }

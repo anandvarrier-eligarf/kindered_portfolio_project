@@ -21,10 +21,11 @@ const MOUTH: Record<MoodValue, string> = {
 /** Hand-drawn style mood faces as SVG, so they look the same on every OS (emoji don't). */
 export function MoodFace({ value, size = 40, className, muted }: { value: MoodValue; size?: number; className?: string; muted?: boolean }) {
   const m = MOOD_META[value]
-  const ink = muted ? '#9aa3a6' : m.ink
+  // CSS variables let dark themes re-tint the faces; the fallbacks are the original colours.
+  const ink = muted ? 'var(--k-mood-muted-ink, #9aa3a6)' : `var(--k-mood-${value}-ink, ${m.ink})`
   return (
     <svg width={size} height={size} viewBox="0 0 48 48" aria-hidden className={cn('shrink-0', className)}>
-      <circle cx="24" cy="24" r="22" fill={muted ? '#f2ece2' : m.bg} />
+      <circle cx="24" cy="24" r="22" fill={muted ? 'var(--k-mood-muted, #f2ece2)' : `var(--k-mood-${value}, ${m.bg})`} />
       <circle cx="24" cy="24" r="22" fill="none" stroke={ink} strokeOpacity="0.14" strokeWidth="1.5" />
       {value === 1 && (
         <g stroke={ink} strokeWidth="2" strokeLinecap="round">

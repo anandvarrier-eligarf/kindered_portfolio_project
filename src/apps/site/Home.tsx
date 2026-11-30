@@ -12,6 +12,7 @@ import { AUDIENCES } from './chrome'
 import { CampusArt, FamilyArt, HeroOrb, PrideArt, WorkArt } from './illus'
 import { CTA, Display, EASE, Eyebrow, FAQ, FinalCTA, inr, Lede, Reveal, Section, useCalm } from './kit'
 import { MatchDemo } from './MatchDemo'
+import { MotifStrip, Underline } from '../../theme/touches'
 
 export const PRICE_MIN = Math.min(...THERAPISTS.map((t) => t.price))
 export const PRICE_MAX = Math.max(...THERAPISTS.map((t) => t.price))
@@ -67,7 +68,7 @@ function Hero() {
             Now in 10 Indian languages
           </motion.p>
           <motion.h1 {...fade(0.08)} id="hero-title" className="site-display text-balance font-serif text-[3.1rem] font-normal leading-[0.98] text-ink-900 sm:text-7xl lg:text-[5.5rem]">
-            Therapy that starts with <span className="site-italic site-underline text-clay-700">being understood.</span>
+            Therapy that starts with <Underline className="site-italic text-clay-700" fallbackClassName="site-italic site-underline text-clay-700" lead="being ">understood.</Underline>
           </motion.h1>
           <motion.div {...fade(0.16)}>
             <Lede className="mt-7 max-w-xl">
@@ -84,6 +85,7 @@ function Hero() {
               <li key={x} className="flex items-center gap-2"><span aria-hidden className="h-1.5 w-1.5 rounded-full bg-sage-500" />{x}</li>
             ))}
           </motion.ul>
+          <MotifStrip className="mt-9 max-w-lg" count={9} size={22} />
         </div>
         <div className="mx-auto w-full max-w-[22rem] sm:max-w-[30rem] lg:max-w-[34rem]">
           <HeroOrb />

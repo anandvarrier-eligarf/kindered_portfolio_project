@@ -1,0 +1,301 @@
+/* ------------------------------------------------------------------
+   Visual directions: token overrides per theme (docs/03-VISUAL-DIRECTIONS.md)
+   Tailwind v4 colour/radius/font utilities read the CSS variables, so overriding them
+   on <html data-theme="..."> re-skins every app. Shadows are inlined by Tailwind, so
+   .shadow-soft/.shadow-lift are re-declared per theme.
+   Hooks added by shared components: .k-card (Card), .k-btn + .k-btn-<variant> (Button), .k-chip (Chip).
+   Everything here is unlayered on purpose: it must beat Tailwind's @layer utilities.
+   'sage' has no rules: it is the baseline in index.css.
+   ------------------------------------------------------------------ */
+
+/* Shared helpers ---------------------------------------------------- */
+.k-hand { font-family: "Caveat", "Segoe Print", cursive; font-weight: 600; }
+
+@keyframes k-glow-pulse {
+  0%, 100% { opacity: 0.55; transform: scale(0.97); }
+  50% { opacity: 0.85; transform: scale(1.02); }
+}
+
+/* =================================================================== LETTERS */
+[data-theme="letters"] {
+  --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
+  --font-sans: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+
+  --color-canvas: #f6f1e7;            /* paper */
+  --color-surface: #fffdf8;
+  --color-sand-50: #f2ecdf;
+  --color-sand-100: #ede5d6;          /* subtle */
+  --color-sand-200: #e2d8c6;          /* rules */
+  --color-sand-300: #cfc2ab;
+  --color-ink-900: #1c1b33;           /* ink */
+  --color-ink-700: #35334d;
+  --color-ink-500: #4e4b66;           /* secondary: 7.4:1 on paper */
+  --color-ink-300: #8c88a0;           /* icons only */
+
+  /* primary: indigo ink */
+  --color-sage-50: #e7e6f5;
+  --color-sage-100: #d6d4ee;
+  --color-sage-200: #b7b4e0;
+  --color-sage-500: #4643a6;
+  --color-sage-600: #393793;
+  --color-sage-700: #2e2c7a;
+  --color-sage-900: #1f1e5c;
+
+  /* accent: sindoor vermilion (sparingly) */
+  --color-clay-50: #fbe5de;
+  --color-clay-100: #f6d0c4;
+  --color-clay-500: #d2462a;
+  --color-clay-700: #a8341c;          /* text on soft: 5.3:1 */
+
+  --color-family: #b7791f;
+  --color-family-soft: #eee3cf;
+  --color-campus: #2e6fb7;
+  --color-campus-soft: #dee1e1;
+  --color-pride: #8a4fb8;
+  --color-pride-soft: #e9dee1;
+  --color-work: #2f7a5b;
+  --color-work-soft: #dee3d6;
+  --color-danger: #b3261e;
+  --color-danger-soft: #eed9cf;
+  --color-warning: #b7791f;
+  --color-success: #2f7a5b;
+
+  --radius-xl: 6px;
+  --radius-2xl: 10px;
+  --radius-3xl: 14px;
+}
+/* Hairline rules instead of shadows; cards are paper sheets with a faint bottom rule. */
+[data-theme="letters"] .shadow-soft { --tw-shadow: 0 1px 0 var(--color-sand-300); }
+[data-theme="letters"] .shadow-lift,
+[data-theme="letters"] .hover\:shadow-lift:hover { --tw-shadow: 0 1px 0 var(--color-sand-300), 0 10px 30px -18px rgb(28 27 51 / 0.35); }
+[data-theme="letters"] .k-card { --tw-ring-color: var(--color-sand-200); }
+/* Rectangular buttons, radius 10 */
+[data-theme="letters"] .k-btn { border-radius: 10px; letter-spacing: 0.005em; }
+[data-theme="letters"] .k-btn-primary { --tw-shadow: 0 0 #0000; }
+[data-theme="letters"] .k-chip { border-radius: 8px; }
+[data-theme="letters"] .font-serif { letter-spacing: -0.005em; }
+[data-theme="letters"] h1.font-serif, [data-theme="letters"] h2.font-serif { letter-spacing: -0.012em; }
+/* Instrument Serif is narrow: set display sizes a step larger so headings keep their presence. */
+[data-theme="letters"] .font-serif.text-2xl { font-size: 1.7rem; }
+[data-theme="letters"] .font-serif.text-3xl { font-size: 2.2rem; line-height: 1.12; }
+@media (min-width: 40rem) { [data-theme="letters"] .font-serif.sm\:text-4xl { font-size: 2.75rem; } }
+/* Ruled-line texture in empty states */
+[data-theme="letters"] .k-empty {
+  background-image: repeating-linear-gradient(to bottom, transparent 0 31px, var(--color-sand-200) 31px 32px);
+}
+
+/* Matching reasons read as a note in the margin: a vermilion rule, no box. */
+[data-theme="letters"] .k-why { background: transparent; border-radius: 0; border-left: 2px solid var(--color-clay-500); padding: 2px 0 2px 12px; }
+
+/* =================================================================== DUSK (dark) */
+[data-theme="dusk"] {
+  --font-serif: "Newsreader", ui-serif, Georgia, serif;
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+
+  --color-canvas: #11132a;            /* night */
+  --color-surface: #1b1e3b;
+  --color-sand-50: #20233f;
+  --color-sand-100: #252950;          /* surface raised */
+  --color-sand-200: #31365f;          /* rules */
+  --color-sand-300: #3e4472;
+  /* ink inverts: 900 is the lightest text */
+  --color-ink-900: #f4efe6;
+  --color-ink-700: #d9d5e4;
+  --color-ink-500: #b7b5cf;           /* secondary: 9.1:1 on night, 7:1 on raised */
+  --color-ink-300: #7f7da0;           /* icons only */
+
+  /* primary: lavender-indigo. Values are tuned for fills; text-sage-* is lifted below. */
+  --color-sage-50: #2b2d5e;           /* primary soft */
+  --color-sage-100: #353878;
+  --color-sage-200: #4a4e9c;
+  --color-sage-500: #7d75ea;
+  --color-sage-600: #5f57d6;
+  --color-sage-700: #6a61e0;          /* on-primary white: 4.8:1 */
+  --color-sage-900: #574fcc;          /* hover */
+
+  /* accent: rose */
+  --color-clay-50: #3d314c;
+  --color-clay-100: #4a3656;
+  --color-clay-500: #ee97a8;
+  --color-clay-700: #8e3f57;          /* fills behind white text: 7:1 */
+
+  --color-family: #f4b860;            /* marigold lamp */
+  --color-family-soft: #3e3741;
+  --color-campus: #7fb2ff;
+  --color-campus-soft: #2b365a;
+  --color-pride: #c59bff;
+  --color-pride-soft: #36325a;
+  --color-work: #6fd1b8;
+  --color-work-soft: #293b4f;
+  --color-danger: #ff8a7a;
+  --color-danger-soft: #403045;
+  --color-warning: #f4b860;
+  --color-success: #6fd1b8;
+
+  --radius-xl: 14px;
+  --radius-2xl: 20px;
+  --radius-3xl: 28px;
+
+  /* Hue-based tints (avatars, tiles): deep and quiet instead of pastel. See src/theme/tone.ts */
+  --k-tint-s: 0.62;
+  --k-tint-k: 0.2;
+  --k-tint-c: 8%;
+  --k-tint-ink: 82%;
+  --k-grid: #2a2e55;
+  --k-band-mild: #2c3150;
+
+  /* Mood faces */
+  --k-mood-1: #4a3550; --k-mood-1-ink: #f4b5c2;
+  --k-mood-2: #4a3f3c; --k-mood-2-ink: #f4c98a;
+  --k-mood-3: #33375c; --k-mood-3-ink: #d9d5e4;
+  --k-mood-4: #2d3e58; --k-mood-4-ink: #a9e4d4;
+  --k-mood-5: #2f4a55; --k-mood-5-ink: #c6f2e6;
+  --k-mood-muted: #252950; --k-mood-muted-ink: #7f7da0;
+}
+[data-theme="dusk"] body { background: var(--color-canvas); }
+[data-theme="dusk"] .font-serif { font-weight: 400; letter-spacing: -0.01em; }
+[data-theme="dusk"] h1.font-serif { font-weight: 300; letter-spacing: -0.015em; }
+
+/* Layers separate by tone, not borders; soft outer depth. */
+[data-theme="dusk"] .shadow-soft { --tw-shadow: 0 1px 2px rgb(3 4 14 / 0.35), 0 10px 28px rgb(3 4 14 / 0.28); }
+[data-theme="dusk"] .shadow-lift,
+[data-theme="dusk"] .hover\:shadow-lift:hover { --tw-shadow: 0 2px 6px rgb(3 4 14 / 0.4), 0 22px 48px rgb(3 4 14 / 0.5); }
+[data-theme="dusk"] .k-card:not(.ring-2) { --tw-ring-color: rgb(255 255 255 / 0.045); }
+
+/* Star-dust on the night canvas */
+[data-theme="dusk"] .bg-canvas {
+  background-image:
+    radial-gradient(1px 1px at 12% 18%, rgb(244 239 230 / 0.32) 50%, transparent 51%),
+    radial-gradient(1px 1px at 72% 9%, rgb(244 239 230 / 0.26) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 38% 46%, rgb(244 184 96 / 0.22) 50%, transparent 51%),
+    radial-gradient(1px 1px at 88% 61%, rgb(244 239 230 / 0.22) 50%, transparent 51%),
+    radial-gradient(1px 1px at 22% 78%, rgb(244 239 230 / 0.2) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 61% 88%, rgb(197 155 255 / 0.2) 50%, transparent 51%),
+    radial-gradient(1px 1px at 52% 27%, rgb(244 239 230 / 0.16) 50%, transparent 51%);
+  background-size: 420px 420px;
+  background-attachment: fixed;
+}
+
+/* Marigold lamp glow (touches.tsx <Glow>) */
+.k-glow { display: none; }
+[data-theme="dusk"] .k-glow {
+  display: block;
+  background: radial-gradient(closest-side, rgb(244 184 96 / 0.34), rgb(244 184 96 / 0.12) 55%, transparent 100%);
+  filter: blur(14px);
+  animation: k-glow-pulse 8s ease-in-out infinite;
+}
+
+/* The next-session card is the lamp-lit object in the room. */
+[data-theme="dusk"] .k-next { background: linear-gradient(155deg, #2c2f6a 0%, #1f2252 100%); box-shadow: 0 0 0 1px rgb(244 184 96 / 0.18), 0 24px 60px -20px rgb(244 184 96 / 0.35); }
+[data-theme="dusk"] .k-next > div[aria-hidden]:first-child { background: radial-gradient(closest-side, rgb(244 184 96 / 0.5), rgb(244 184 96 / 0.08) 70%, transparent); }
+[data-theme="dusk"] .k-next > div[aria-hidden]:nth-child(2) { background: rgb(106 97 224 / 0.28); }
+
+/* Text colours lifted for the dark room (fills keep the token values). */
+[data-theme="dusk"] :is(.text-sage-500, .text-sage-600, .text-sage-700, .text-sage-900) { color: #b6b0f7; }
+[data-theme="dusk"] :is(.text-sage-50, .text-sage-100, .text-sage-200) { color: #dcd9ff; }
+[data-theme="dusk"] .placeholder\:text-sage-200\/70::placeholder { color: rgb(220 217 255 / 0.6); }
+[data-theme="dusk"] :is(.text-clay-500, .text-clay-700) { color: #f4b5c2; }
+[data-theme="dusk"] :is(.text-sand-200, .text-sand-300) { color: #b7b5cf; }
+[data-theme="dusk"] :is(.text-\[\#7a4f12\], .text-\[\#7a4f10\], .text-\[\#8a5a12\], .text-\[\#6e4510\]) { color: #f4c98a; }
+[data-theme="dusk"] :is(.text-\[\#30478a\], .text-\[\#2b3f78\]) { color: #a9caff; }
+[data-theme="dusk"] :is(.text-\[\#5e3a8f\], .text-\[\#4f2f7a\], .text-\[\#4a2f73\]) { color: #d8bfff; }
+[data-theme="dusk"] .fill-family { fill: var(--color-family); }
+
+/* "Inverse" surfaces stay dark: ink-900 is light in Dusk, so its fills become deep night. */
+[data-theme="dusk"] .bg-ink-900 { background-color: #090b1d; outline: 1px solid rgb(255 255 255 / 0.1); outline-offset: -1px; }
+[data-theme="dusk"] .bg-ink-700, [data-theme="dusk"] .hover\:bg-ink-700:hover { background-color: #2c3060; }
+[data-theme="dusk"] .bg-ink-700\/60 { background-color: rgb(44 48 96 / 0.6); }
+[data-theme="dusk"] .ring-ink-900 { --tw-ring-color: #f4efe6; }
+[data-theme="dusk"] .from-ink-900 { --tw-gradient-from: #2c3060; }
+[data-theme="dusk"] .to-ink-700 { --tw-gradient-to: #3f3a8c; }
+[data-theme="dusk"] :is(.bg-ink-900\/30, .bg-ink-900\/40) { background-color: rgb(4 5 16 / 0.62); }
+[data-theme="dusk"] .bg-sage-900 { background-color: #1e2052; }
+[data-theme="dusk"] .bg-sage-900\/95 { background-color: rgb(14 16 44 / 0.96); }
+[data-theme="dusk"] :is(.bg-\[\#f3f6f2\], .bg-\[\#f7f2fb\]) { background-color: var(--color-canvas); }
+[data-theme="dusk"] .bg-white\/70, [data-theme="dusk"] .bg-white\/90 { background-color: rgb(17 19 42 / 0.6); }
+
+/* Light fills that carry "white" text: switch the text to night (text on glow = #1B1E3B). */
+[data-theme="dusk"] :is(.bg-clay-500, .bg-danger, .bg-warning, .bg-campus, .bg-family, .bg-pride, .bg-work).text-white { color: #1b1e3b; }
+/* Pure white chips and buttons in dark rooms become warm cream with night text. */
+[data-theme="dusk"] .bg-white.bg-white { background-color: #f4efe6; color: #1b1e3b; }
+[data-theme="dusk"] .hover\:bg-white:hover { background-color: var(--color-sand-100); }
+
+[data-theme="dusk"] .site-grain::after { opacity: 0.18; mix-blend-mode: soft-light; }
+[data-theme="dusk"] .input { background-color: var(--color-sand-50); }
+[data-theme="dusk"] ::selection { background: rgb(244 184 96 / 0.35); }
+
+/* =================================================================== BLOCK PRINT */
+[data-theme="block"] {
+  --font-serif: "Bricolage Grotesque", "Figtree", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Figtree", ui-sans-serif, system-ui, sans-serif;
+  --k-kohl: #23180f;
+
+  --color-canvas: #fbf3e4;            /* unbleached cotton */
+  --color-surface: #ffffff;
+  --color-sand-50: #f8eedb;
+  --color-sand-100: #f4e7d0;          /* subtle */
+  --color-sand-200: #eadabd;
+  --color-sand-300: #d9c3a0;
+  --color-ink-900: #23180f;           /* kohl */
+  --color-ink-700: #3e3024;
+  --color-ink-500: #5a4a3d;           /* secondary: 7.7:1 on cotton */
+  --color-ink-300: #9a8775;           /* icons only */
+
+  /* primary: neel indigo */
+  --color-sage-50: #e2e5f5;
+  --color-sage-100: #ccd1ee;
+  --color-sage-200: #a8b0df;
+  --color-sage-500: #3d4ba3;
+  --color-sage-600: #34419a;
+  --color-sage-700: #2d3a8c;
+  --color-sage-900: #212c70;
+
+  /* accent: terracotta / geru */
+  --color-clay-50: #f8ddd3;
+  --color-clay-100: #f2c8b8;
+  --color-clay-500: #c2502f;
+  --color-clay-700: #983b1f;          /* text on soft: 5.6:1 */
+
+  --color-family: #c98a10;            /* haldi */
+  --color-family-soft: #f9ebcb;
+  --color-campus: #2d3a8c;            /* indigo */
+  --color-campus-soft: #e2e5f5;
+  --color-pride: #c0577e;             /* rose */
+  --color-pride-soft: #f7dfe7;
+  --color-work: #4c7a3f;              /* leaf */
+  --color-work-soft: #e1ecd9;
+  --color-danger: #b3261e;
+  --color-danger-soft: #f8dcd8;
+  --color-warning: #c98a10;
+  --color-success: #4c7a3f;
+
+  --radius-xl: 12px;
+  --radius-2xl: 18px;
+  --radius-3xl: 24px;
+}
+[data-theme="block"] .font-serif { font-weight: 700; letter-spacing: -0.03em; font-variation-settings: "opsz" 72; }
+[data-theme="block"] h1.font-serif { font-weight: 800; letter-spacing: -0.035em; }
+
+/* Chunky: kohl outlines and a hard offset shadow. */
+[data-theme="block"] .shadow-soft { --tw-shadow: 3px 3px 0 var(--k-kohl); }
+[data-theme="block"] .shadow-lift,
+[data-theme="block"] .hover\:shadow-lift:hover { --tw-shadow: 5px 5px 0 var(--k-kohl); }
+[data-theme="block"] .k-card,
+[data-theme="block"] .shadow-soft.ring-1 { --tw-ring-shadow: 0 0 0 1.5px var(--k-kohl); --tw-shadow: 3px 3px 0 var(--k-kohl); }
+[data-theme="block"] .k-card.ring-2 { --tw-ring-shadow: 0 0 0 2.5px var(--color-sage-700); }
+[data-theme="block"] .k-card.hover\:shadow-lift:hover { --tw-shadow: 5px 5px 0 var(--k-kohl); }
+/* Nested cards: no second outline or offset, just a quiet rule. */
+[data-theme="block"] :is(.k-card, .shadow-soft) :is(.k-card, .shadow-soft):not(.k-btn) { --tw-shadow: 0 0 #0000; --tw-ring-shadow: 0 0 0 1px rgb(35 24 15 / 0.18); }
+
+[data-theme="block"] .k-btn { transition-property: transform, box-shadow, background-color, color; }
+[data-theme="block"] :is(.k-btn-primary, .k-btn-secondary, .k-btn-danger) {
+  --tw-ring-shadow: 0 0 0 1.5px var(--k-kohl);
+  --tw-shadow: 3px 3px 0 var(--k-kohl);
+}
+[data-theme="block"] :is(.k-btn-primary, .k-btn-secondary, .k-btn-danger):active:not(:disabled) { transform: translate(2px, 2px); --tw-shadow: 1px 1px 0 var(--k-kohl); }
+[data-theme="block"] :is(.k-btn-primary, .k-btn-secondary, .k-btn-danger):disabled { --tw-shadow: 0 0 #0000; }
+[data-theme="block"] .k-chip[aria-pressed="true"] { --tw-ring-shadow: 0 0 0 1.5px var(--k-kohl); --tw-shadow: 2px 2px 0 var(--k-kohl); }
+[data-theme="block"] .k-chip { font-weight: 600; }
+/* Entry-point cards on Welcome are buttons, not Cards: same chunky shape. */
+[data-theme="block"] .k-entry { --tw-ring-shadow: 0 0 0 1.5px var(--k-kohl); --tw-shadow: 3px 3px 0 var(--k-kohl); }
+[data-theme="block"] .k-entry[aria-checked="true"] { --tw-ring-shadow: 0 0 0 2.5px var(--color-sage-700); --tw-shadow: 4px 4px 0 var(--k-kohl); }

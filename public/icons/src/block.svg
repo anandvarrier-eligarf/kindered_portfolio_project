@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <!-- Kindred / Block print: indigo 4-petal block-print flower with a terracotta centre, on unbleached cotton.
+       A light print texture (rough edges + speckle) comes from an SVG filter. -->
+  <defs>
+    <filter id="print" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="3" result="warp"/>
+      <feDisplacementMap in="SourceGraphic" in2="warp" scale="8" xChannelSelector="R" yChannelSelector="G" result="rough"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="1" seed="11" result="grain"/>
+      <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -24 0 0 0 18.2" result="mask"/>
+      <feComposite in="rough" in2="mask" operator="in"/>
+    </filter>
+    <path id="petal" d="M0 -70 C-58 -112 -164 -168 -148 -264 C-134 -338 -50 -352 0 -320 C50 -352 134 -338 148 -264 C164 -168 58 -112 0 -70 Z"/>
+    <radialGradient id="cotton" cx="50%" cy="45%" r="75%">
+      <stop offset="0" stop-color="#FDF7EC"/>
+      <stop offset="1" stop-color="#F6EBD6"/>
+    </radialGradient>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#cotton)"/>
+  <g transform="translate(512 512)" filter="url(#print)">
+    <g fill="#2D3A8C">
+      <use href="#petal"/>
+      <use href="#petal" transform="rotate(90)"/>
+      <use href="#petal" transform="rotate(180)"/>
+      <use href="#petal" transform="rotate(270)"/>
+      <!-- small stamped dots between the petals -->
+      <circle cx="0" cy="-252" r="28" transform="rotate(45)"/>
+      <circle cx="0" cy="-252" r="28" transform="rotate(135)"/>
+      <circle cx="0" cy="-252" r="28" transform="rotate(225)"/>
+      <circle cx="0" cy="-252" r="28" transform="rotate(315)"/>
+    </g>
+    <!-- carved veins (negative space of the block) -->
+    <g stroke="#FBF3E4" stroke-width="16" stroke-linecap="round" fill="none">
+      <path d="M0 -128 L0 -246"/>
+      <path d="M0 -128 L0 -246" transform="rotate(90)"/>
+      <path d="M0 -128 L0 -246" transform="rotate(180)"/>
+      <path d="M0 -128 L0 -246" transform="rotate(270)"/>
+    </g>
+    <circle r="98" fill="#C2502F"/>
+    <circle r="56" fill="none" stroke="#FBF3E4" stroke-width="13"/>
+    <circle r="20" fill="#FBF3E4"/>
+  </g>
+</svg>

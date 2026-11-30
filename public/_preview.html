@@ -21,12 +21,32 @@
   const entry = params.get('entry') || 'pride'
   const pages = (params.get('pages') || '/app,/app/matches,/app/therapist/t3,/app/book/t3').split(',')
   const w = +(params.get('w') || 390), h = +(params.get('h') || 844)
+  // ?theme=sage|letters|dusk|block appends ?theme= to every iframe URL (the app persists it).
+  const theme = params.get('theme')
   const wall = document.getElementById('wall')
 
+  // "@next" in a page path is replaced by the id of the signed-in client's next upcoming booking.
+  function nextBookingId() {
+    try {
+      const db = JSON.parse(localStorage.getItem('kindred.db.v2') || '{}')
+      const now = Date.now()
+      const mine = (db.bookings || []).filter((b) => b.clientId === db.meId && b.status !== 'cancelled' && new Date(b.start).getTime() > now)
+      mine.sort((a, b) => a.start.localeCompare(b.start))
+      return mine[0] ? mine[0].id : 'none'
+    } catch { return 'none' }
+  }
+
+  function withTheme(p) {
+    if (!theme) return p
+    const [path, hash] = p.split('#')
+    return `${path}${path.includes('?') ? '&' : '?'}theme=${encodeURIComponent(theme)}${hash ? '#' + hash : ''}`
+  }
+
   function render() {
-    pages.forEach((p) => {
+    pages.forEach((raw) => {
+      const p = withTheme(raw.replace('@next', nextBookingId()))
       const f = document.createElement('figure')
-      f.innerHTML = `<figcaption>${p}</figcaption><iframe src="${p}" width="${w}" height="${h}"></iframe>`
+      f.innerHTML = `<figcaption>${raw}${theme ? ' · ' + theme : ''}</figcaption><iframe src="${p}" width="${w}" height="${h}"></iframe>`
       wall.appendChild(f)
     })
   }

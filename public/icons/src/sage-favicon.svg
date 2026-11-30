@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <!-- Favicon variant: fewer, heavier rings for 16-32 px. -->
+  <rect width="1024" height="1024" rx="224" fill="#FBF8F3"/>
+  <circle cx="512" cy="512" r="352" fill="none" stroke="#7FA68E" stroke-width="112"/>
+  <circle cx="512" cy="512" r="176" fill="#284F3B"/>
+</svg>

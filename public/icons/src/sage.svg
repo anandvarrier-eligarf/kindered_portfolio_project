@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <!-- Kindred / Sage: concentric sage rings on cream. Full-bleed, artwork inside r=344 (maskable safe zone r=409). -->
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="42%" r="70%">
+      <stop offset="0" stop-color="#FFFCF7"/>
+      <stop offset="1" stop-color="#F4EEE4"/>
+    </radialGradient>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#bg)"/>
+  <g fill="none">
+    <circle cx="512" cy="512" r="322" stroke="#B9CFC0" stroke-width="44"/>
+    <circle cx="512" cy="512" r="222" stroke="#6F9A80" stroke-width="50"/>
+  </g>
+  <circle cx="512" cy="512" r="124" fill="#284F3B"/>
+  <!-- a small clay seed: the person at the centre of care -->
+  <circle cx="512" cy="512" r="34" fill="#E9C6B4"/>
+</svg>

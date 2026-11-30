@@ -1,0 +1,23 @@
+{
+  "id": "/therapist",
+  "name": "Kindred Clinician",
+  "short_name": "Clinician",
+  "description": "Kindred for therapists: today, schedule, clients, notes and earnings.",
+  "lang": "en-IN",
+  "start_url": "/therapist",
+  "scope": "/therapist",
+  "display": "standalone",
+  "theme_color": "#FBF8F3",
+  "background_color": "#FBF8F3",
+  "categories": ["health", "medical", "productivity"],
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Today", "url": "/therapist" },
+    { "name": "Schedule", "url": "/therapist/schedule" },
+    { "name": "Messages", "url": "/therapist/messages" }
+  ]
+}

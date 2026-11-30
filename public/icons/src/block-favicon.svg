@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <!-- Favicon variant: bigger flower, no texture, dots or veins. -->
+  <defs>
+    <path id="petal" d="M0 -70 C-58 -112 -164 -168 -148 -264 C-134 -338 -50 -352 0 -320 C50 -352 134 -338 148 -264 C164 -168 58 -112 0 -70 Z"/>
+  </defs>
+  <rect width="1024" height="1024" rx="224" fill="#FBF3E4"/>
+  <g transform="translate(512 512) scale(1.32)">
+    <g fill="#2D3A8C">
+      <use href="#petal"/>
+      <use href="#petal" transform="rotate(90)"/>
+      <use href="#petal" transform="rotate(180)"/>
+      <use href="#petal" transform="rotate(270)"/>
+    </g>
+    <circle r="104" fill="#C2502F"/>
+  </g>
+</svg>

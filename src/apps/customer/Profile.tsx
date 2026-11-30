@@ -17,6 +17,7 @@ import { ENTRIES, Field, PRONOUNS } from './Onboarding'
 import { Switch } from './parts'
 import { useStore } from './store'
 import { getTherapist } from '../../data/therapists'
+import { LookSwitcherInline } from '../../theme/LookSwitcher'
 
 const ENTRY_LABEL: Record<EntryPoint, string> = { direct: 'For me', family: 'For my child', campus: 'Student', work: 'Through my workplace', pride: 'Queer-affirming care' }
 
@@ -41,6 +42,7 @@ export function Profile() {
 
   return (
     <div className="space-y-6">
+      <LookSwitcherInline className="lg:hidden" />
       <h1 className="font-serif text-3xl text-ink-900">Profile</h1>
 
       <Card className="flex items-center gap-4 p-5">

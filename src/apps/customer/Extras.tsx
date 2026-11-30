@@ -9,6 +9,7 @@ import { getTherapist } from '../../data/therapists'
 import { ARTICLES, getArticle } from './articles'
 import { BackLink } from './Layout'
 import { completeHomework, firstName, myHomework, undoHomework } from './model'
+import { tint } from '../../theme/tone'
 import { EmptyState } from './parts'
 import { useStore } from './store'
 
@@ -114,7 +115,7 @@ export function ArticlePage() {
       />
       <span className="sr-only" aria-live="off">{pct}% read</span>
       <BackLink />
-      <div className="overflow-hidden rounded-3xl p-6 sm:p-8" style={{ background: `linear-gradient(135deg, hsl(${a.hue} 40% 93%), hsl(${a.hue + 30} 35% 88%))` }}>
+      <div className="overflow-hidden rounded-3xl p-6 sm:p-8" style={{ background: `linear-gradient(135deg, ${tint(a.hue, 40, 93)}, ${tint(a.hue + 30, 35, 88)})` }}>
         <span className="inline-flex items-center gap-1.5 rounded-full bg-white/70 px-2.5 py-1 text-xs font-semibold text-ink-700"><Icon size={13} /> {a.kind === 'practice' ? 'Practice' : 'Read'} &middot; <Clock size={12} /> {a.mins} min</span>
         <h1 className="mt-4 font-serif text-3xl leading-tight text-ink-900 sm:text-4xl">{a.title}</h1>
         <p className="mt-2 text-lg text-ink-700">{a.dek}</p>

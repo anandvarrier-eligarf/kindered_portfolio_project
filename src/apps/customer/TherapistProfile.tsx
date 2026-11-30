@@ -7,6 +7,7 @@ import { addDays, fmtDayTime, fmtTime, fmtDay } from '../../backend/time'
 import { Avatar, Button, Card, TherapistBadge, rupees } from '../../components/ui'
 import { CONCERNS } from '../../data/concerns'
 import { REVIEWS, getTherapist } from '../../data/therapists'
+import { tint } from '../../theme/tone'
 import { IntroVideoDialog } from './booking-ui'
 import { BackLink } from './Layout'
 import { matchFor } from './matching'
@@ -54,7 +55,7 @@ export function TherapistProfile() {
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
         <div className="min-w-0 space-y-5">
           <Card className="overflow-hidden">
-            <div className="h-24 sm:h-32" style={{ background: `linear-gradient(120deg, hsl(${t.hue} 40% 88%), hsl(${t.hue + 40} 35% 80%))` }} />
+            <div className="h-24 sm:h-32" style={{ background: `linear-gradient(120deg, ${tint(t.hue, 40, 88)}, ${tint(t.hue + 40, 35, 80)})` }} />
             <div className="px-5 pb-5 sm:px-6">
               <div className="-mt-10 flex items-end justify-between">
                 <Avatar name={t.name} hue={t.hue} size={84} className="ring-4 ring-surface" />

@@ -6,6 +6,7 @@ import { ArrowRight, Baby, Briefcase, GraduationCap, Heart, Rainbow, ShieldCheck
 import { Button, Chip } from '../../components/ui'
 import { LANGUAGES } from '../../data/concerns'
 import type { EntryPoint, Language } from '../../data/types'
+import { ENTRY_MOTIF, MotifStamp, Underline } from '../../theme/touches'
 import { Progress } from './Layout'
 import { patchMe } from './model'
 import { useStore } from './store'
@@ -38,7 +39,7 @@ export function Welcome() {
           <span className="absolute inset-8 grid place-items-center rounded-full bg-sage-500 text-white"><Heart size={16} /></span>
         </div>
       </motion.div>
-      <h1 className="text-center font-serif text-3xl leading-tight text-ink-900 sm:text-4xl">Let&rsquo;s find someone who gets it.</h1>
+      <h1 className="text-center font-serif text-3xl leading-tight text-ink-900 sm:text-4xl">Let&rsquo;s find someone who <Underline>gets it</Underline>.</h1>
       <p className="mx-auto mt-3 max-w-md text-center text-ink-500">Who are you looking for support for? This only changes which therapists we show first.</p>
 
       <div className="mt-8 grid gap-3 sm:grid-cols-2" role="radiogroup" aria-label="Who is this for">
@@ -51,11 +52,12 @@ export function Welcome() {
               initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.08 * i + 0.2 }}
               onClick={() => setEntry(e.id)}
               className={clsx(
-                'flex items-center gap-4 rounded-2xl bg-surface p-4 text-left ring-1 transition-all',
+                'k-entry relative flex items-center gap-4 rounded-2xl bg-surface p-4 text-left ring-1 transition-all',
                 active ? 'shadow-lift ring-2 ring-sage-500' : 'ring-sand-200 hover:ring-sand-300',
                 e.id === 'pride' && 'sm:col-span-2',
               )}
             >
+              <MotifStamp kind={ENTRY_MOTIF[e.id]} size={30} className="right-3 top-1/2 -translate-y-1/2" rotate={i % 2 ? 3 : -2} />
               <span className={clsx('grid h-12 w-12 shrink-0 place-items-center rounded-xl', e.tone)}><Icon size={22} /></span>
               <span>
                 <span className="block font-semibold text-ink-900">{e.title}</span>

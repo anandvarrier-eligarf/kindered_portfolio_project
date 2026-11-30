@@ -3,6 +3,7 @@ import { extendTailwindMerge } from 'tailwind-merge'
 import type { ButtonHTMLAttributes, HTMLAttributes, ReactNode } from 'react'
 import { BadgeCheck, Baby, Briefcase, GraduationCap, Rainbow } from 'lucide-react'
 import type { Therapist } from '../data/types'
+import { tint } from '../theme/tone'
 
 // Teach tailwind-merge about our custom shadow tokens so later classes win cleanly.
 const twMerge = extendTailwindMerge({ extend: { classGroups: { shadow: [{ shadow: ['soft', 'lift'] }] } } })
@@ -17,7 +18,8 @@ export function Button({
   return (
     <button
       className={cn(
-        'inline-flex items-center justify-center gap-2 rounded-full font-semibold transition-all duration-200 ease-[var(--ease-calm)] disabled:cursor-not-allowed disabled:opacity-40 active:scale-[0.98]',
+        // k-btn / k-btn-<variant> are hooks for the visual-direction themes (src/theme/themes.css).
+        `k-btn k-btn-${variant} inline-flex items-center justify-center gap-2 rounded-full font-semibold transition-all duration-200 ease-[var(--ease-calm)] disabled:cursor-not-allowed disabled:opacity-40 active:scale-[0.98]`,
         {
           primary: 'bg-sage-700 text-white hover:bg-sage-900 shadow-soft',
           secondary: 'bg-surface text-ink-900 ring-1 ring-sand-300 hover:bg-sand-50',
@@ -40,7 +42,7 @@ export function Chip({
     <button
       aria-pressed={selected}
       className={cn(
-        'inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-sm font-medium ring-1 transition-colors',
+        'k-chip inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-sm font-medium ring-1 transition-colors',
         selected ? 'bg-sage-700 text-white ring-sage-700' : 'bg-surface text-ink-700 ring-sand-300 hover:bg-sand-50',
         className,
       )}
@@ -52,7 +54,7 @@ export function Chip({
 }
 
 export function Card({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
-  return <div className={cn('rounded-2xl bg-surface shadow-soft ring-1 ring-sand-200/70', className)} {...props} />
+  return <div className={cn('k-card rounded-2xl bg-surface shadow-soft ring-1 ring-sand-200/70', className)} {...props} />
 }
 
 export function Avatar({ name, hue, size = 56, className }: { name: string; hue: number; size?: number; className?: string }) {
@@ -63,7 +65,8 @@ export function Avatar({ name, hue, size = 56, className }: { name: string; hue:
       className={cn('grid shrink-0 place-items-center rounded-full font-serif font-medium text-ink-900', className)}
       style={{
         width: size, height: size, fontSize: size * 0.36,
-        background: `radial-gradient(circle at 30% 25%, hsl(${hue} 55% 88%), hsl(${hue + 25} 38% 74%))`,
+        // tint() is plain hsl() unless a dark theme sets --k-tint-* (src/theme/tone.ts).
+        background: `radial-gradient(circle at 30% 25%, ${tint(hue, 55, 88)}, ${tint(hue + 25, 38, 74)})`,
       }}
     >
       {initials}

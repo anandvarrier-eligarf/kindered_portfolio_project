@@ -6,6 +6,7 @@ import { CONCERNS } from '../../data/concerns'
 import { Avatar, Button, cn, rupees, TherapistBadge, VerifiedTick } from '../../components/ui'
 import { Confirm, PageHeader, Panel, Spinner, Toggle, useAuth, useLocalState, useToast } from './kit'
 import { myTherapist, setPracticeStatus } from './actions'
+import { tint } from '../../theme/tone'
 
 const PREFS = [
   { key: 'bookings', label: 'New bookings and reschedules', sub: 'When a client books, moves or cancels.' },
@@ -104,7 +105,7 @@ export function SettingsPage() {
               <a href={`/app/therapist/${t.id}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-xs font-semibold text-sage-700 hover:underline">Open in client app <ExternalLink size={12} /></a>
             </div>
             <article className="overflow-hidden rounded-2xl bg-surface shadow-soft ring-1 ring-sand-200">
-              <div className="h-16" style={{ background: `linear-gradient(120deg, hsl(${t.hue} 40% 90%), hsl(${t.hue + 40} 35% 84%))` }} />
+              <div className="h-16" style={{ background: `linear-gradient(120deg, ${tint(t.hue, 40, 90)}, ${tint(t.hue + 40, 35, 84)})` }} />
               <div className="-mt-8 px-5 pb-5">
                 <Avatar name={t.name} hue={t.hue} size={64} className="ring-4 ring-surface" />
                 <div className="mt-2 flex flex-wrap items-center gap-2">

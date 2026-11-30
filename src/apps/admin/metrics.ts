@@ -13,11 +13,11 @@ export const OVERLOAD = 85
 export const SLA_MIN = 5
 
 export const ENTRY_META: Record<EntryPoint, { label: string; color: string }> = {
-  direct: { label: 'Direct', color: '#5e696e' },
-  family: { label: 'Family', color: '#c98a2b' },
-  campus: { label: 'Campus', color: '#4f6fc2' },
-  pride: { label: 'Pride', color: '#8a5cc4' },
-  work: { label: 'Work', color: '#3f7a5c' },
+  direct: { label: 'Direct', color: 'var(--color-ink-500)' },
+  family: { label: 'Family', color: 'var(--color-family)' },
+  campus: { label: 'Campus', color: 'var(--color-campus)' },
+  pride: { label: 'Pride', color: 'var(--color-pride)' },
+  work: { label: 'Work', color: 'var(--color-sage-500)' },
 }
 export const ENTRIES = Object.keys(ENTRY_META) as EntryPoint[]
 

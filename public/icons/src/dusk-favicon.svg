@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <!-- Favicon variant: larger orb, heavier halo, no stars. -->
+  <defs>
+    <radialGradient id="orb" cx="480" cy="500" r="290" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFF1D2"/>
+      <stop offset="0.45" stop-color="#FFCB78"/>
+      <stop offset="1" stop-color="#F0A54F"/>
+    </radialGradient>
+  </defs>
+  <rect width="1024" height="1024" rx="224" fill="#151833"/>
+  <circle cx="512" cy="530" r="370" fill="none" stroke="#F4B860" stroke-opacity="0.6" stroke-width="44"/>
+  <circle cx="512" cy="530" r="262" fill="url(#orb)"/>
+</svg>

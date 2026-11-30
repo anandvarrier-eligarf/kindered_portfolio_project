@@ -33,11 +33,11 @@ export const INSTRUMENTS: Record<Kind, { title: string; about: string; stem: str
     ],
     max: 27,
     bands: [
-      { max: 4, label: 'Minimal', tone: 'text-sage-700 bg-sage-50', fill: '#eef4f0' },
-      { max: 9, label: 'Mild', tone: 'text-sage-700 bg-sage-50', fill: '#f4f1e6' },
-      { max: 14, label: 'Moderate', tone: 'text-[#8a5a12] bg-family-soft', fill: '#f8ecd6' },
-      { max: 19, label: 'Moderately severe', tone: 'text-clay-700 bg-clay-50', fill: '#fbf0ea' },
-      { max: 27, label: 'Severe', tone: 'text-danger bg-danger-soft', fill: '#f8e1de' },
+      { max: 4, label: 'Minimal', tone: 'text-sage-700 bg-sage-50', fill: 'var(--color-sage-50)' },
+      { max: 9, label: 'Mild', tone: 'text-sage-700 bg-sage-50', fill: 'var(--k-band-mild, #f4f1e6)' },
+      { max: 14, label: 'Moderate', tone: 'text-[#8a5a12] bg-family-soft', fill: 'var(--color-family-soft)' },
+      { max: 19, label: 'Moderately severe', tone: 'text-clay-700 bg-clay-50', fill: 'var(--color-clay-50)' },
+      { max: 27, label: 'Severe', tone: 'text-danger bg-danger-soft', fill: 'var(--color-danger-soft)' },
     ],
   },
   'GAD-7': {
@@ -54,10 +54,10 @@ export const INSTRUMENTS: Record<Kind, { title: string; about: string; stem: str
     ],
     max: 21,
     bands: [
-      { max: 4, label: 'Minimal', tone: 'text-sage-700 bg-sage-50', fill: '#eef4f0' },
-      { max: 9, label: 'Mild', tone: 'text-sage-700 bg-sage-50', fill: '#f4f1e6' },
-      { max: 14, label: 'Moderate', tone: 'text-[#8a5a12] bg-family-soft', fill: '#f8ecd6' },
-      { max: 21, label: 'Severe', tone: 'text-danger bg-danger-soft', fill: '#f8e1de' },
+      { max: 4, label: 'Minimal', tone: 'text-sage-700 bg-sage-50', fill: 'var(--color-sage-50)' },
+      { max: 9, label: 'Mild', tone: 'text-sage-700 bg-sage-50', fill: 'var(--k-band-mild, #f4f1e6)' },
+      { max: 14, label: 'Moderate', tone: 'text-[#8a5a12] bg-family-soft', fill: 'var(--color-family-soft)' },
+      { max: 21, label: 'Severe', tone: 'text-danger bg-danger-soft', fill: 'var(--color-danger-soft)' },
     ],
   },
 }
@@ -131,11 +131,11 @@ export function TrendChart({ kind, list, height = 200 }: { kind: Kind; list: Ass
             lo = b.max
             return area
           })}
-          <CartesianGrid vertical={false} stroke="#e7dece" strokeDasharray="3 3" />
-          <XAxis dataKey="day" tick={{ fontSize: 11, fill: '#5e696e' }} axisLine={false} tickLine={false} />
-          <YAxis domain={[0, inst.max]} width={30} tick={{ fontSize: 11, fill: '#5e696e' }} axisLine={false} tickLine={false} />
-          <Tooltip contentStyle={{ borderRadius: 12, border: '1px solid #e7dece', fontSize: 13 }} formatter={(v) => [`${v} \u00B7 ${bandFor(kind, Number(v)).label}`, 'Score']} />
-          <Line type="monotone" dataKey="score" stroke="#284f3b" strokeWidth={2.5} dot={{ r: 4, fill: '#284f3b' }} activeDot={{ r: 6 }} isAnimationActive={false} />
+          <CartesianGrid vertical={false} stroke="var(--color-sand-200)" strokeDasharray="3 3" />
+          <XAxis dataKey="day" tick={{ fontSize: 11, fill: 'var(--color-ink-500)' }} axisLine={false} tickLine={false} />
+          <YAxis domain={[0, inst.max]} width={30} tick={{ fontSize: 11, fill: 'var(--color-ink-500)' }} axisLine={false} tickLine={false} />
+          <Tooltip contentStyle={{ borderRadius: 12, background: 'var(--color-surface)', border: '1px solid var(--color-sand-200)', fontSize: 13 }} formatter={(v) => [`${v} \u00B7 ${bandFor(kind, Number(v)).label}`, 'Score']} />
+          <Line type="monotone" dataKey="score" stroke="var(--color-sage-700)" strokeWidth={2.5} dot={{ r: 4, fill: 'var(--color-sage-700)' }} activeDot={{ r: 6 }} isAnimationActive={false} />
         </LineChart>
       </ResponsiveContainer>
     </div>

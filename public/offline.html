@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#FBF8F3" />
+  <title>You're offline · Kindred</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <style>
+    :root { color-scheme: light; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; }
+    body {
+      display: grid; place-items: center; padding: 24px;
+      background: radial-gradient(120% 80% at 50% 0%, #FFFCF7 0%, #F4EEE4 100%);
+      color: #2A2A28;
+      font: 16px/1.55 Figtree, "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+    }
+    main { max-width: 420px; text-align: center; }
+    .mark { width: 112px; height: 112px; margin: 0 auto 28px; }
+    .mark circle { transform-origin: 56px 56px; }
+    @media (prefers-reduced-motion: no-preference) {
+      .ring { animation: breathe 6s ease-in-out infinite; }
+      .ring.two { animation-delay: .6s; }
+    }
+    @keyframes breathe { 0%, 100% { transform: scale(1); opacity: 1 } 50% { transform: scale(1.06); opacity: .75 } }
+    h1 {
+      margin: 0 0 10px; font: 500 30px/1.2 Fraunces, Georgia, serif; color: #1D3A2B; letter-spacing: -.01em;
+    }
+    p { margin: 0 0 14px; color: #4F4C46; }
+    .actions { margin-top: 26px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+    button, a.btn {
+      appearance: none; border: 0; cursor: pointer; text-decoration: none;
+      font-family: inherit; font-size: 15px; font-weight: 600; line-height: 1; padding: 14px 22px; border-radius: 999px;
+    }
+    .primary { background: #284F3B; color: #fff; }
+    .primary:hover { background: #1D3A2B; }
+    .ghost { background: transparent; color: #284F3B; box-shadow: inset 0 0 0 1.5px #B9CFC0; }
+    button:focus-visible, a:focus-visible { outline: 3px solid #C4643F; outline-offset: 3px; }
+    .help {
+      margin-top: 34px; padding: 16px 18px; border-radius: 18px; background: #FFFFFF;
+      box-shadow: 0 6px 24px rgba(40, 79, 59, .08); text-align: left; font-size: 15px;
+    }
+    .help b { display: block; color: #8E3E22; margin-bottom: 2px; }
+    .help a { color: #284F3B; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <main>
+    <svg class="mark" viewBox="0 0 112 112" aria-hidden="true">
+      <circle class="ring" cx="56" cy="56" r="49" fill="none" stroke="#B9CFC0" stroke-width="7" />
+      <circle class="ring two" cx="56" cy="56" r="33" fill="none" stroke="#6F9A80" stroke-width="8" />
+      <circle cx="56" cy="56" r="18" fill="#284F3B" />
+      <circle cx="56" cy="56" r="5" fill="#E9C6B4" />
+    </svg>
+    <h1>You're offline right now</h1>
+    <p>Kindred can't reach the internet. Anything you've already written stays safe on this device.</p>
+    <p>Take a slow breath. We'll reconnect as soon as you're back online.</p>
+    <div class="actions">
+      <button class="primary" type="button" onclick="location.reload()">Try again</button>
+      <a class="btn ghost" href="/app">Open Kindred</a>
+    </div>
+    <div class="help" role="note">
+      <b>If you need help right now</b>
+      Call Tele-MANAS, free and 24/7: <a href="tel:14416">14416</a> or <a href="tel:18008914416">1-800-891-4416</a>.
+      In an emergency, call <a href="tel:112">112</a>.
+    </div>
+  </main>
+  <script>
+    window.addEventListener('online', function () { location.reload() })
+  </script>
+</body>
+</html>

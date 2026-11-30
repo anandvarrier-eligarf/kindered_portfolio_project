@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <!-- Open Graph card (1200x630). Rasterised by scripts/make-icons.ps1 inside an HTML page that loads
+       Fraunces + Figtree; falls back to Georgia / Segoe UI offline. -->
+  <defs>
+    <radialGradient id="ogbg" cx="30%" cy="35%" r="90%">
+      <stop offset="0" stop-color="#FFFCF7"/>
+      <stop offset="1" stop-color="#F3ECE1"/>
+    </radialGradient>
+    <radialGradient id="ogwarm" cx="1000" cy="330" r="420" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#E9C6B4" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#E9C6B4" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#ogbg)"/>
+  <circle cx="1000" cy="330" r="420" fill="url(#ogwarm)"/>
+  <g fill="none">
+    <circle cx="1000" cy="330" r="330" stroke="#DCE7DF" stroke-width="36"/>
+    <circle cx="1000" cy="330" r="244" stroke="#B9CFC0" stroke-width="40"/>
+    <circle cx="1000" cy="330" r="162" stroke="#6F9A80" stroke-width="44"/>
+  </g>
+  <circle cx="1000" cy="330" r="88" fill="#284F3B"/>
+  <circle cx="1000" cy="330" r="25" fill="#E9C6B4"/>
+
+  <g font-family="Figtree, 'Segoe UI', system-ui, sans-serif">
+    <!-- small mark + label -->
+    <g transform="translate(96 132)">
+      <circle cx="18" cy="0" r="17" fill="none" stroke="#7FA68E" stroke-width="7"/>
+      <circle cx="18" cy="0" r="8" fill="#284F3B"/>
+      <text x="50" y="8" font-size="23" font-weight="600" letter-spacing="2.4" fill="#3E5A4B">ONLINE THERAPY, MADE IN INDIA</text>
+    </g>
+    <text x="90" y="318" font-family="Fraunces, Georgia, serif" font-size="148" font-weight="500" letter-spacing="-3" fill="#1D3A2B">Kindred</text>
+    <text x="96" y="398" font-size="42" font-weight="500" fill="#3C3A36">Therapy, matched with care.</text>
+    <text x="96" y="512" font-size="25" font-weight="500" fill="#5E5A53">Verified therapists  ·  Your language  ·  Private by design</text>
+  </g>
+</svg>

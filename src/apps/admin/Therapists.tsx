@@ -199,13 +199,13 @@ export function TherapistDetail() {
             <div className="h-56 px-2 pb-2 pt-4">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={weekly} margin={{ left: -20, right: 8 }}>
-                  <CartesianGrid vertical={false} stroke="#efe8dc" />
-                  <XAxis dataKey="label" tick={{ fontSize: 11, fill: '#5e696e' }} tickLine={false} axisLine={false} />
-                  <YAxis allowDecimals={false} tick={{ fontSize: 11, fill: '#5e696e' }} tickLine={false} axisLine={false} />
-                  <Tooltip cursor={{ fill: '#f2ece2' }} contentStyle={{ borderRadius: 8, border: '1px solid #e7dece', fontSize: 12 }} />
-                  <Bar dataKey="completed" name="Completed" stackId="a" fill="#3f7a5c" maxBarSize={28} />
-                  <Bar dataKey="noshow" name="No-show" stackId="a" fill="#b7791f" maxBarSize={28} />
-                  <Bar dataKey="cancelled" name="Cancelled" stackId="a" fill="#d6c8b2" radius={[4, 4, 0, 0]} maxBarSize={28} />
+                  <CartesianGrid vertical={false} stroke="var(--k-grid, #efe8dc)" />
+                  <XAxis dataKey="label" tick={{ fontSize: 11, fill: 'var(--color-ink-500)' }} tickLine={false} axisLine={false} />
+                  <YAxis allowDecimals={false} tick={{ fontSize: 11, fill: 'var(--color-ink-500)' }} tickLine={false} axisLine={false} />
+                  <Tooltip cursor={{ fill: 'var(--color-sand-100)' }} contentStyle={{ borderRadius: 8, background: 'var(--color-surface)', border: '1px solid var(--color-sand-200)', fontSize: 12 }} />
+                  <Bar dataKey="completed" name="Completed" stackId="a" fill="var(--color-sage-500)" maxBarSize={28} />
+                  <Bar dataKey="noshow" name="No-show" stackId="a" fill="var(--color-warning)" maxBarSize={28} />
+                  <Bar dataKey="cancelled" name="Cancelled" stackId="a" fill="var(--color-sand-300)" radius={[4, 4, 0, 0]} maxBarSize={28} />
                 </BarChart>
               </ResponsiveContainer>
             </div>

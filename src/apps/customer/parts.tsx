@@ -13,7 +13,7 @@ export function EmptyState({ icon: Icon, title, body, action, tone = 'sage', cla
     sand: ['bg-sand-100', 'bg-sand-200', 'bg-sage-100', 'text-ink-700'],
   }[tone]
   return (
-    <Card className={cn('flex flex-col items-center px-6 py-10 text-center', className)}>
+    <Card className={cn('k-empty flex flex-col items-center px-6 py-10 text-center', className)}>
       <div className="relative h-24 w-32" aria-hidden>
         <span className={cn('absolute left-2 top-4 h-16 w-16 rounded-full', t[0])} />
         <span className={cn('absolute right-3 top-0 h-12 w-12 rounded-full', t[1])} />
@@ -112,7 +112,7 @@ export function Stars({ value, size = 14 }: { value: number; size?: number }) {
     <span className="inline-flex gap-0.5" aria-label={`${value} out of 5`}>
       {[1, 2, 3, 4, 5].map((i) => (
         <svg key={i} width={size} height={size} viewBox="0 0 24 24" aria-hidden>
-          <path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z" fill={i <= value ? '#c98a2b' : '#e7dece'} />
+          <path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z" fill={i <= value ? 'var(--color-family)' : 'var(--color-sand-200)'} />
         </svg>
       ))}
     </span>

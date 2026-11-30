@@ -2,6 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useId, useMemo, useR
 import { AnimatePresence, motion } from 'motion/react'
 import { ArrowDown, ArrowUp, ChevronLeft, ChevronRight, ChevronsUpDown, CircleCheck, CircleAlert, Info, LoaderCircle, X } from 'lucide-react'
 import { cn } from '../../components/ui'
+import { tint } from '../../theme/tone'
 
 /* ------------------------------------------------------------------ time */
 
@@ -523,7 +524,7 @@ export function Initials({ name, hue = 30, size = 32 }: { name: string; hue?: nu
   return (
     <span
       aria-hidden className="grid shrink-0 place-items-center rounded-full font-semibold text-ink-900"
-      style={{ width: size, height: size, fontSize: size * 0.38, background: `hsl(${hue} 45% 88%)` }}
+      style={{ width: size, height: size, fontSize: size * 0.38, background: tint(hue, 45, 88) }}
     >{ini}</span>
   )
 }

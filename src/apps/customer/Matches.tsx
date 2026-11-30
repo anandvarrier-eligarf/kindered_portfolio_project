@@ -10,6 +10,7 @@ import { CONCERNS } from '../../data/concerns'
 import type { Language } from '../../data/types'
 import { matchFor, type FitMatch } from './matching'
 import { introBooking } from './model'
+import { Glow, MarginNote } from '../../theme/touches'
 import { EmptyState } from './parts'
 import { useStore } from './store'
 
@@ -117,7 +118,9 @@ export function Matches() {
             <div className="grid gap-4 lg:grid-cols-3">
               {best.map((m, i) => (
                 <motion.div key={m.therapist.id} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.08 * i, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}>
-                  <MatchCard m={m} featured={i === 0 && sort === 'match'} />
+                  {i === 0 && sort === 'match'
+                    ? <Glow className="h-full"><MatchCard m={m} featured /></Glow>
+                    : <MatchCard m={m} featured={false} />}
                 </motion.div>
               ))}
             </div>
@@ -175,7 +178,8 @@ export function MatchCard({ m, featured, note }: { m: FitMatch; featured?: boole
       </div>
       {note}
 
-      <div className="mt-3 rounded-xl bg-sage-50 p-3">
+      {featured && <MarginNote className="-mb-1 mt-3 pl-1" arrow="down-left">why {first}, in plain words</MarginNote>}
+      <div className="k-why mt-3 rounded-xl bg-sage-50 p-3">
         <p className="mb-1.5 text-xs font-semibold text-sage-700">Why we suggested {first}</p>
         <ul className="space-y-1">
           {m.reasons.map((r) => (

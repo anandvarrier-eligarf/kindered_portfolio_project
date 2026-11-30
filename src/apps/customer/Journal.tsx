@@ -66,16 +66,16 @@ export function Journal() {
                 <AreaChart data={data} margin={{ top: 8, right: 8, bottom: 0, left: 0 }}>
                   <defs>
                     <linearGradient id="moodFill" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stopColor="#3f7a5c" stopOpacity={0.28} />
-                      <stop offset="100%" stopColor="#3f7a5c" stopOpacity={0.02} />
+                      <stop offset="0%" stopColor="var(--color-sage-500)" stopOpacity={0.28} />
+                      <stop offset="100%" stopColor="var(--color-sage-500)" stopOpacity={0.02} />
                     </linearGradient>
                   </defs>
-                  <CartesianGrid vertical={false} stroke="#e7dece" strokeDasharray="3 3" />
-                  <XAxis dataKey="day" tick={{ fontSize: 10, fill: '#5e696e' }} axisLine={false} tickLine={false} interval="preserveStartEnd" minTickGap={16} />
+                  <CartesianGrid vertical={false} stroke="var(--color-sand-200)" strokeDasharray="3 3" />
+                  <XAxis dataKey="day" tick={{ fontSize: 10, fill: 'var(--color-ink-500)' }} axisLine={false} tickLine={false} interval="preserveStartEnd" minTickGap={16} />
                   <YAxis domain={[1, 5]} ticks={[1, 2, 3, 4, 5]} width={44} axisLine={false} tickLine={false}
-                    tick={{ fontSize: 10, fill: '#5e696e' }} tickFormatter={(v: number) => MOOD_META[v as MoodValue]?.label ?? ''} />
-                  <Tooltip contentStyle={{ borderRadius: 12, border: '1px solid #e7dece', fontSize: 13 }} formatter={(v) => [MOOD_META[Number(v) as MoodValue]?.label ?? '', 'Mood']} />
-                  <Area type="monotone" dataKey="v" connectNulls stroke="#284f3b" strokeWidth={2.5} fill="url(#moodFill)" dot={{ r: 3.5, fill: '#284f3b' }} isAnimationActive={false} />
+                    tick={{ fontSize: 10, fill: 'var(--color-ink-500)' }} tickFormatter={(v: number) => MOOD_META[v as MoodValue]?.label ?? ''} />
+                  <Tooltip contentStyle={{ borderRadius: 12, background: 'var(--color-surface)', border: '1px solid var(--color-sand-200)', fontSize: 13 }} formatter={(v) => [MOOD_META[Number(v) as MoodValue]?.label ?? '', 'Mood']} />
+                  <Area type="monotone" dataKey="v" connectNulls stroke="var(--color-sage-700)" strokeWidth={2.5} fill="url(#moodFill)" dot={{ r: 3.5, fill: 'var(--color-sage-700)' }} isAnimationActive={false} />
                 </AreaChart>
               </ResponsiveContainer>
             </div>

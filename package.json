@@ -7,7 +7,10 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
-    "typecheck": "tsc -b"
+    "typecheck": "tsc -b",
+    "icons": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/make-icons.ps1",
+    "launch": "powershell -NoProfile -ExecutionPolicy Bypass -File launcher/Kindred.ps1",
+    "shortcuts": "powershell -NoProfile -ExecutionPolicy Bypass -File launcher/install-shortcuts.ps1"
   },
   "dependencies": {
     "clsx": "^2.1.1",

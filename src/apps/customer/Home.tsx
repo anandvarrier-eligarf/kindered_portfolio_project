@@ -17,6 +17,9 @@ import {
 } from './model'
 import { useStore } from './store'
 import { detectCrisis } from '../../backend/actions'
+import { useTheme } from '../../theme/context'
+import { tint, tintInk } from '../../theme/tone'
+import { ENTRY_MOTIF, Glow, MarginNote, MotifStamp, MotifStrip, Underline } from '../../theme/touches'
 
 export const PROMPTS = [
   'What took up most of your energy today?',
@@ -40,14 +43,21 @@ export function Home() {
   const [resched, setResched] = useState(false)
   useNow(30000)
   const hour = new Date().getHours()
-  const greet = hour < 5 ? 'Up late' : hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening'
+  const { theme } = useTheme()
+  // Dusk is night-first, so its greeting acknowledges the hour.
+  const greet = theme === 'dusk' && (hour >= 22 || hour < 5)
+    ? 'Still up? That\u2019s okay.'
+    : theme === 'dusk' && hour >= 18 ? 'Good evening. The light\u2019s on'
+    : hour < 5 ? 'Up late' : hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening'
   const js = next ? joinState(next) : null
 
   return (
     <div className="space-y-8">
-      <div>
+      <div className="relative">
         <p className="text-ink-500">{greet} &middot; {new Date().toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long' })}</p>
-        <h1 className="font-serif text-3xl text-ink-900 sm:text-4xl">{me.name.split(' ')[0] || 'there'}</h1>
+        <h1 className="font-serif text-3xl text-ink-900 sm:text-4xl"><Underline>{me.name.split(' ')[0] || 'there'}</Underline></h1>
+        <MotifStrip className="mt-3" count={9} />
+        <MotifStamp kind={ENTRY_MOTIF[me.entry]} size={44} className="right-0 top-0" rotate={4} />
       </div>
 
       {toRate && (
@@ -63,7 +73,8 @@ export function Home() {
 
       <div className="grid gap-5 lg:grid-cols-[1.3fr_1fr]">
         {t && next && js ? (
-          <Card className="relative overflow-hidden bg-sage-700 p-6 text-white ring-0">
+          <Glow>
+          <Card className="k-next relative overflow-hidden bg-sage-700 p-6 text-white ring-0">
             <div aria-hidden className="absolute -right-10 -top-10 h-44 w-44 rounded-full bg-sage-600" />
             <div aria-hidden className="absolute -bottom-16 right-10 h-32 w-32 rounded-full bg-sage-500/50" />
             <div className="relative">
@@ -87,6 +98,7 @@ export function Home() {
             </div>
             <RescheduleDialog b={next} open={resched} onClose={() => setResched(false)} />
           </Card>
+          </Glow>
         ) : (
           <Card className="relative flex flex-col justify-between overflow-hidden bg-sand-100 p-6 ring-0">
             <div aria-hidden className="absolute -right-8 -top-8 h-36 w-36 rounded-full bg-sand-200" />
@@ -98,7 +110,10 @@ export function Home() {
           </Card>
         )}
 
-        <MoodCard />
+        <div className="grid">
+          <MarginNote className="-mb-1 ml-2" arrow="down-left">no wrong answers here, just today</MarginNote>
+          <MoodCard />
+        </div>
       </div>
 
       {me.entry === 'work' && (
@@ -175,7 +190,7 @@ export function Home() {
             return (
               <Link key={a.slug} to={`/app/reads/${a.slug}`}>
                 <Card className="flex h-full items-center gap-3 p-4 transition-shadow hover:shadow-lift">
-                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl" style={{ background: `hsl(${a.hue} 40% 93%)`, color: `hsl(${a.hue} 35% 32%)` }}><Icon size={18} /></span>
+                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl" style={{ background: tint(a.hue, 40, 93), color: tintInk(a.hue, 35, 32) }}><Icon size={18} /></span>
                   <div className="min-w-0"><p className="font-medium text-ink-900">{a.title}</p><p className="text-xs text-ink-500">{a.mins} min {a.kind === 'practice' ? 'practice' : 'read'}</p></div>
                 </Card>
               </Link>

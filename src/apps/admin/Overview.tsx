@@ -59,7 +59,7 @@ function Delta({ def, cur, prev }: { def: KpiDef; cur: Kpis; prev: Kpis }) {
   )
 }
 
-const axis = { fontSize: 12, fill: '#5e696e' }
+const axis = { fontSize: 12, fill: 'var(--color-ink-500)' }
 
 function ChartTip({ active, payload, label, money }: { active?: boolean; payload?: { name: string; value: number; color: string }[]; label?: string; money?: boolean }) {
   if (!active || !payload?.length) return null
@@ -141,11 +141,11 @@ export function Overview() {
           <div className="h-72 px-2 pb-2 pt-4">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={series} margin={{ left: -18, right: 8 }}>
-                <CartesianGrid vertical={false} stroke="#efe8dc" />
+                <CartesianGrid vertical={false} stroke="var(--k-grid, #efe8dc)" />
                 <XAxis dataKey="label" tick={axis} tickLine={false} axisLine={false} />
                 <YAxis tick={axis} tickLine={false} axisLine={false} allowDecimals={false} />
-                <Tooltip content={<ChartTip />} cursor={{ fill: '#f2ece2' }} />
-                <Legend iconType="circle" iconSize={8} wrapperStyle={{ fontSize: 12, color: '#3c484d' }} />
+                <Tooltip content={<ChartTip />} cursor={{ fill: 'var(--color-sand-100)' }} />
+                <Legend iconType="circle" iconSize={8} wrapperStyle={{ fontSize: 12, color: 'var(--color-ink-700)' }} />
                 {ENTRIES.filter((e) => entry === 'all' || e === entry).map((e, i, arr) => (
                   <Bar key={e} dataKey={e} name={ENTRY_META[e].label} stackId="s" fill={ENTRY_META[e].color} radius={i === arr.length - 1 ? [4, 4, 0, 0] : 0} maxBarSize={36} />
                 ))}
@@ -182,15 +182,15 @@ export function Overview() {
             <ResponsiveContainer width="100%" height="100%">
               <AreaChart data={series} margin={{ left: 4, right: 12 }}>
                 <defs>
-                  <linearGradient id="gmv" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#3f7a5c" stopOpacity={0.25} /><stop offset="100%" stopColor="#3f7a5c" stopOpacity={0} /></linearGradient>
+                  <linearGradient id="gmv" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="var(--color-sage-500)" stopOpacity={0.25} /><stop offset="100%" stopColor="var(--color-sage-500)" stopOpacity={0} /></linearGradient>
                 </defs>
-                <CartesianGrid vertical={false} stroke="#efe8dc" />
+                <CartesianGrid vertical={false} stroke="var(--k-grid, #efe8dc)" />
                 <XAxis dataKey="label" tick={axis} tickLine={false} axisLine={false} />
                 <YAxis tick={axis} tickLine={false} axisLine={false} tickFormatter={(v: number) => fmtCompactINR(v)} width={56} />
                 <Tooltip content={<ChartTip money />} />
                 <Legend iconType="circle" iconSize={8} wrapperStyle={{ fontSize: 12 }} />
-                <Area type="monotone" dataKey="gmv" name="GMV" stroke="#3f7a5c" strokeWidth={2} fill="url(#gmv)" />
-                <Area type="monotone" dataKey="take" name="Platform take (25%)" stroke="#c4643f" strokeWidth={2} fill="transparent" />
+                <Area type="monotone" dataKey="gmv" name="GMV" stroke="var(--color-sage-500)" strokeWidth={2} fill="url(#gmv)" />
+                <Area type="monotone" dataKey="take" name="Platform take (25%)" stroke="var(--color-clay-500)" strokeWidth={2} fill="transparent" />
               </AreaChart>
             </ResponsiveContainer>
           </div>
@@ -205,13 +205,13 @@ export function Overview() {
           <div className="px-2 pb-2 pt-3" style={{ height: Math.max(220, util.length * 22 + 40) }}>
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={util} layout="vertical" margin={{ left: 8, right: 24 }}>
-                <CartesianGrid horizontal={false} stroke="#efe8dc" />
+                <CartesianGrid horizontal={false} stroke="var(--k-grid, #efe8dc)" />
                 <XAxis type="number" domain={[0, 100]} tick={axis} tickLine={false} axisLine={false} tickFormatter={(v: number) => `${v}%`} />
                 <YAxis type="category" dataKey="name" tick={{ ...axis, fontSize: 11.5 }} tickLine={false} axisLine={false} width={118} />
-                <Tooltip cursor={{ fill: '#f2ece2' }} formatter={(v) => [`${v}%`, 'Utilisation']} contentStyle={{ borderRadius: 8, border: '1px solid #e7dece', fontSize: 12 }} />
-                <ReferenceLine x={OVERLOAD} stroke="#b4443a" strokeDasharray="4 3" label={{ value: `${OVERLOAD}%`, position: 'top', fill: '#b4443a', fontSize: 11 }} />
+                <Tooltip cursor={{ fill: 'var(--color-sand-100)' }} formatter={(v) => [`${v}%`, 'Utilisation']} contentStyle={{ borderRadius: 8, background: 'var(--color-surface)', border: '1px solid var(--color-sand-200)', fontSize: 12 }} />
+                <ReferenceLine x={OVERLOAD} stroke="var(--color-danger)" strokeDasharray="4 3" label={{ value: `${OVERLOAD}%`, position: 'top', fill: 'var(--color-danger)', fontSize: 11 }} />
                 <Bar dataKey="value" radius={[0, 4, 4, 0]} barSize={12} className="cursor-pointer" onClick={(d: unknown) => { const id = (d as { payload?: { id?: string } })?.payload?.id; if (id) nav(`/admin/therapists/${id}`) }}>
-                  {util.map((u) => <Cell key={u.id} fill={u.value > OVERLOAD ? '#b4443a' : u.status === 'paused' ? '#d6c8b2' : '#3f7a5c'} />)}
+                  {util.map((u) => <Cell key={u.id} fill={u.value > OVERLOAD ? 'var(--color-danger)' : u.status === 'paused' ? 'var(--color-sand-300)' : 'var(--color-sage-500)'} />)}
                 </Bar>
               </BarChart>
             </ResponsiveContainer>

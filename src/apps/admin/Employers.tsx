@@ -159,13 +159,13 @@ export function EmployerDetail() {
           <div className="h-64 px-2 pb-2 pt-4">
             <ResponsiveContainer width="100%" height="100%">
               <ComposedChart data={monthly} margin={{ left: -10, right: 8 }}>
-                <CartesianGrid vertical={false} stroke="#efe8dc" />
-                <XAxis dataKey="label" tick={{ fontSize: 11, fill: '#5e696e' }} tickLine={false} axisLine={false} />
-                <YAxis tick={{ fontSize: 11, fill: '#5e696e' }} tickLine={false} axisLine={false} />
-                <Tooltip cursor={{ fill: '#f2ece2' }} contentStyle={{ borderRadius: 8, border: '1px solid #e7dece', fontSize: 12 }} />
+                <CartesianGrid vertical={false} stroke="var(--k-grid, #efe8dc)" />
+                <XAxis dataKey="label" tick={{ fontSize: 11, fill: 'var(--color-ink-500)' }} tickLine={false} axisLine={false} />
+                <YAxis tick={{ fontSize: 11, fill: 'var(--color-ink-500)' }} tickLine={false} axisLine={false} />
+                <Tooltip cursor={{ fill: 'var(--color-sand-100)' }} contentStyle={{ borderRadius: 8, background: 'var(--color-surface)', border: '1px solid var(--color-sand-200)', fontSize: 12 }} />
                 <Legend iconType="circle" iconSize={8} wrapperStyle={{ fontSize: 12 }} />
-                <Bar dataKey="used" name="Credits used" fill="#3f7a5c" radius={[4, 4, 0, 0]} maxBarSize={30} />
-                <Line dataKey="pace" name="Even pace" stroke="#c4643f" strokeDasharray="4 3" dot={false} strokeWidth={2} isAnimationActive={false} />
+                <Bar dataKey="used" name="Credits used" fill="var(--color-sage-500)" radius={[4, 4, 0, 0]} maxBarSize={30} />
+                <Line dataKey="pace" name="Even pace" stroke="var(--color-clay-500)" strokeDasharray="4 3" dot={false} strokeWidth={2} isAnimationActive={false} />
               </ComposedChart>
             </ResponsiveContainer>
           </div>

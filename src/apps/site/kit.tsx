@@ -88,7 +88,7 @@ export function CTA({
   to?: string; href?: string; variant?: LinkVariant; children: ReactNode; className?: string; size?: 'md' | 'lg'; arrow?: boolean
 }) {
   const cls = cn(
-    'group inline-flex items-center justify-center gap-2 rounded-full font-semibold transition-all duration-200 ease-[var(--ease-calm)] active:scale-[0.98]',
+    `k-btn k-btn-${variant} group inline-flex items-center justify-center gap-2 rounded-full font-semibold transition-all duration-200 ease-[var(--ease-calm)] active:scale-[0.98]`,
     size === 'lg' ? 'h-13 px-7 py-3.5 text-base' : 'h-11 px-5 text-[15px]',
     LINK_STYLES[variant],
     className,

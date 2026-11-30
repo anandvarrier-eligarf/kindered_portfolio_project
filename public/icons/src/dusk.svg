@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <!-- Kindred / Dusk: a marigold lamp-light orb, slightly below centre, with a thin warm halo, on night indigo. -->
+  <defs>
+    <linearGradient id="night" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0E1025"/>
+      <stop offset="1" stop-color="#1A1D3D"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="512" cy="548" r="400" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F4B860" stop-opacity="0.55"/>
+      <stop offset="0.35" stop-color="#F4B860" stop-opacity="0.22"/>
+      <stop offset="0.7" stop-color="#E9995A" stop-opacity="0.06"/>
+      <stop offset="1" stop-color="#E9995A" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="orb" cx="488" cy="520" r="168" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFF4DC"/>
+      <stop offset="0.38" stop-color="#FFD48C"/>
+      <stop offset="0.8" stop-color="#F4B860"/>
+      <stop offset="1" stop-color="#E7964E"/>
+    </radialGradient>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#night)"/>
+  <circle cx="512" cy="548" r="400" fill="url(#glow)"/>
+  <!-- thin warm halo -->
+  <circle cx="512" cy="548" r="236" fill="none" stroke="#F4B860" stroke-opacity="0.5" stroke-width="7"/>
+  <!-- the lamp -->
+  <circle cx="512" cy="548" r="150" fill="url(#orb)"/>
+  <!-- star dust -->
+  <g fill="#F4EFE6">
+    <circle cx="300" cy="262" r="7" opacity="0.7"/>
+    <circle cx="704" cy="226" r="5" opacity="0.55"/>
+    <circle cx="760" cy="340" r="8" opacity="0.75"/>
+    <circle cx="246" cy="420" r="4" opacity="0.45"/>
+    <circle cx="420" cy="196" r="4" opacity="0.4"/>
+  </g>
+</svg>

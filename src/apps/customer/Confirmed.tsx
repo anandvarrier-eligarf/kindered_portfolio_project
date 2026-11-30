@@ -7,6 +7,8 @@ import { Avatar, Button, Card, rupees } from '../../components/ui'
 import { getTherapist } from '../../data/therapists'
 import { MODE_ICON } from './booking-ui'
 import { MODE_LABEL, downloadIcs, firstName } from './model'
+import { useTheme } from '../../theme/context'
+import { MotifConfetti, StampCheck } from '../../theme/touches'
 import { EmptyState } from './parts'
 import { useStore } from './store'
 
@@ -14,6 +16,7 @@ export function Confirmed() {
   const { id } = useParams()
   const { db, me } = useStore()
   const { toast } = useToast()
+  const { theme } = useTheme()
   const b = db.bookings.find((x) => x.id === id && x.clientId === db.meId)
   if (!b) return <EmptyState icon={CircleX} title="Booking not found" body="It may have been cancelled." action={<Link to="/app/sessions"><Button>Go to sessions</Button></Link>} />
   const t = getTherapist(b.therapistId)!
@@ -22,6 +25,12 @@ export function Confirmed() {
 
   return (
     <div className="mx-auto max-w-md pt-4 text-center">
+      {theme === 'block' ? (
+        <div className="relative mx-auto grid h-28 w-28 place-items-center">
+          <StampCheck size={112} />
+          <MotifConfetti />
+        </div>
+      ) : (
       <div className="relative mx-auto h-28 w-28">
         {[0, 1].map((i) => (
           <motion.span
@@ -37,6 +46,7 @@ export function Confirmed() {
           <Check size={40} strokeWidth={2.5} />
         </motion.span>
       </div>
+      )}
 
       <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }}>
         <h1 className="mt-8 font-serif text-3xl text-ink-900">

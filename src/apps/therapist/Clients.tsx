@@ -122,12 +122,12 @@ export function ClientsList() {
 
 const BANDS: Record<Assessment['kind'], { y1: number; y2: number; label: string; fill: string }[]> = {
   'PHQ-9': [
-    { y1: 0, y2: 4, label: 'Minimal', fill: '#eef4f0' }, { y1: 4, y2: 9, label: 'Mild', fill: '#f5f1e4' },
-    { y1: 9, y2: 14, label: 'Moderate', fill: '#f8ecd6' }, { y1: 14, y2: 19, label: 'Mod. severe', fill: '#f6dfd3' }, { y1: 19, y2: 27, label: 'Severe', fill: '#f8e1de' },
+    { y1: 0, y2: 4, label: 'Minimal', fill: 'var(--color-sage-50)' }, { y1: 4, y2: 9, label: 'Mild', fill: 'var(--k-band-mild, #f5f1e4)' },
+    { y1: 9, y2: 14, label: 'Moderate', fill: 'var(--color-family-soft)' }, { y1: 14, y2: 19, label: 'Mod. severe', fill: 'var(--color-clay-100)' }, { y1: 19, y2: 27, label: 'Severe', fill: 'var(--color-danger-soft)' },
   ],
   'GAD-7': [
-    { y1: 0, y2: 4, label: 'Minimal', fill: '#eef4f0' }, { y1: 4, y2: 9, label: 'Mild', fill: '#f5f1e4' },
-    { y1: 9, y2: 14, label: 'Moderate', fill: '#f8ecd6' }, { y1: 14, y2: 21, label: 'Severe', fill: '#f8e1de' },
+    { y1: 0, y2: 4, label: 'Minimal', fill: 'var(--color-sage-50)' }, { y1: 4, y2: 9, label: 'Mild', fill: 'var(--k-band-mild, #f5f1e4)' },
+    { y1: 9, y2: 14, label: 'Moderate', fill: 'var(--color-family-soft)' }, { y1: 14, y2: 21, label: 'Severe', fill: 'var(--color-danger-soft)' },
   ],
 }
 
@@ -235,11 +235,11 @@ export function ClientDetail() {
                   <ResponsiveContainer width="100%" height="100%">
                     <LineChart data={series} margin={{ top: 8, right: 12, bottom: 0, left: -18 }}>
                       {BANDS[kind].map((b) => <ReferenceArea key={b.label} y1={b.y1} y2={b.y2} fill={b.fill} fillOpacity={1} strokeOpacity={0} ifOverflow="hidden" />)}
-                      <CartesianGrid stroke="#e7dece" strokeDasharray="3 4" vertical={false} />
-                      <XAxis dataKey="date" tick={{ fontSize: 11, fill: '#5e696e' }} tickLine={false} axisLine={{ stroke: '#d6c8b2' }} />
-                      <YAxis domain={[0, max]} ticks={kind === 'PHQ-9' ? [0, 5, 10, 15, 20, 27] : [0, 5, 10, 15, 21]} tick={{ fontSize: 11, fill: '#5e696e' }} tickLine={false} axisLine={false} />
-                      <Tooltip contentStyle={{ borderRadius: 10, border: '1px solid #e7dece', fontSize: 12 }} formatter={(v) => [`${v} · ${severityBand(kind, Number(v))}`, kind]} />
-                      <Line type="monotone" dataKey="score" stroke="#284f3b" strokeWidth={2.5} dot={{ r: 4, fill: '#284f3b', strokeWidth: 0 }} activeDot={{ r: 6 }} isAnimationActive={false} />
+                      <CartesianGrid stroke="var(--color-sand-200)" strokeDasharray="3 4" vertical={false} />
+                      <XAxis dataKey="date" tick={{ fontSize: 11, fill: 'var(--color-ink-500)' }} tickLine={false} axisLine={{ stroke: 'var(--color-sand-300)' }} />
+                      <YAxis domain={[0, max]} ticks={kind === 'PHQ-9' ? [0, 5, 10, 15, 20, 27] : [0, 5, 10, 15, 21]} tick={{ fontSize: 11, fill: 'var(--color-ink-500)' }} tickLine={false} axisLine={false} />
+                      <Tooltip contentStyle={{ borderRadius: 10, background: 'var(--color-surface)', border: '1px solid var(--color-sand-200)', fontSize: 12 }} formatter={(v) => [`${v} · ${severityBand(kind, Number(v))}`, kind]} />
+                      <Line type="monotone" dataKey="score" stroke="var(--color-sage-700)" strokeWidth={2.5} dot={{ r: 4, fill: 'var(--color-sage-700)', strokeWidth: 0 }} activeDot={{ r: 6 }} isAnimationActive={false} />
                     </LineChart>
                   </ResponsiveContainer>
                 </div>

@@ -82,7 +82,7 @@ export function AfterSession() {
                     className="rounded-full p-1 transition-transform hover:scale-110"
                   >
                     <svg width="40" height="40" viewBox="0 0 24 24" aria-hidden>
-                      <path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z" fill={i <= shown ? '#c98a2b' : '#e7dece'} />
+                      <path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z" fill={i <= shown ? 'var(--color-family)' : 'var(--color-sand-200)'} />
                     </svg>
                   </button>
                 ))}

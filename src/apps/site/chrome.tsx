@@ -127,7 +127,7 @@ export function Header() {
             <Link to="/site/safety" aria-label="Get help now" className="inline-flex h-11 items-center gap-1.5 rounded-full px-3 text-sm font-semibold text-clay-700 hover:bg-clay-50">
               <LifeBuoy size={18} aria-hidden /> <span className="hidden sm:inline">Get help now</span>
             </Link>
-            <Link to="/app/welcome" className="hidden h-11 items-center gap-2 rounded-full bg-sage-700 px-5 text-[15px] font-semibold text-white shadow-soft transition-colors hover:bg-sage-900 md:inline-flex">
+            <Link to="/app/welcome" className="k-btn k-btn-primary hidden h-11 items-center gap-2 rounded-full bg-sage-700 px-5 text-[15px] font-semibold text-white shadow-soft transition-colors hover:bg-sage-900 md:inline-flex">
               Find your therapist
             </Link>
             <button
